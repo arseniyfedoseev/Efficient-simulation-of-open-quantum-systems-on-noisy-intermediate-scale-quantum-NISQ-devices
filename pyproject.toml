@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfg-quantum-thermalization"
+version = "0.1.0"
+description = "Single-qubit thermalization simulations with Qiskit circuit backends."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy==2.4.4",
+    "scipy==1.17.1",
+    "matplotlib==3.10.9",
+    "cvxpy==1.8.2",
+    "qiskit==2.4.1",
+    "qiskit-aer==0.17.2",
+    "qiskit-ibm-runtime==0.46.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["TFG*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

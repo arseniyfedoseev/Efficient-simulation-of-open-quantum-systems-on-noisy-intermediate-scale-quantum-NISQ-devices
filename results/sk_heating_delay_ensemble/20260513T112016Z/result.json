@@ -1,0 +1,228 @@
+{
+  "config": {
+    "gamma": 0.1,
+    "h_bar": 1.0,
+    "k_b": 1.0,
+    "n_steps": 3,
+    "omega": 1.0,
+    "temperature": 1.0,
+    "time_step_exponent": 2
+  },
+  "metadata": {
+    "backend_name": "fake_fez",
+    "created_at_utc": "20260513T112016Z",
+    "experiment_name": "sk_heating_delay_ensemble",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.13.3"
+  },
+  "result": {
+    "backend": {
+      "__type__": "FakeFez",
+      "name": "fake_fez"
+    },
+    "mixed_p_excited": 0.26216910182298486,
+    "mixed_temperature": 0.9664404139216066,
+    "qasm_output_path": null,
+    "sequence_data": [
+      {
+        "p_excited": 0.005615234375,
+        "sequence": "DDD",
+        "temperature": 0.193175462798595,
+        "weight": 0.3907118049313079
+      },
+      {
+        "p_excited": 0.954345703125,
+        "sequence": "DDH",
+        "temperature": -0.3289551325263118,
+        "weight": 0.14373484045721513
+      },
+      {
+        "p_excited": 0.00732421875,
+        "sequence": "DHD",
+        "temperature": 0.20369844625515182,
+        "weight": 0.14373484045721513
+      },
+      {
+        "p_excited": 0.97021484375,
+        "sequence": "DHH",
+        "temperature": -0.2870669963861186,
+        "weight": 0.052877092784266715
+      },
+      {
+        "p_excited": 0.0048828125,
+        "sequence": "HDD",
+        "temperature": 0.18807106176520025,
+        "weight": 0.14373484045721513
+      },
+      {
+        "p_excited": 0.95703125,
+        "sequence": "HDH",
+        "temperature": -0.3222310828801075,
+        "weight": 0.052877092784266715
+      },
+      {
+        "p_excited": 0.0048828125,
+        "sequence": "HHD",
+        "temperature": 0.18807106176520025,
+        "weight": 0.052877092784266715
+      },
+      {
+        "p_excited": 0.970703125,
+        "sequence": "HHH",
+        "temperature": -0.285670225163513,
+        "weight": 0.019452395344246542
+      }
+    ],
+    "timing_per_circuit": [
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.5639999999994,
+        "single_shot_seconds": 0.0021155639999999995,
+        "total_microseconds": 8665350.143999998,
+        "total_seconds": 8.665350143999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.564,
+        "single_shot_seconds": 0.002115564,
+        "total_microseconds": 8665350.144,
+        "total_seconds": 8.665350144
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265686,
+        "single_shot_microseconds": 1062.7439999999997,
+        "single_shot_seconds": 0.0010627439999999998,
+        "total_microseconds": 4352999.423999999,
+        "total_seconds": 4.352999423999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528903,
+        "single_shot_microseconds": 2115.6119999999996,
+        "single_shot_seconds": 0.002115612,
+        "total_microseconds": 8665546.751999998,
+        "total_seconds": 8.665546752
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265296,
+        "single_shot_microseconds": 1061.184,
+        "single_shot_seconds": 0.001061184,
+        "total_microseconds": 4346609.664,
+        "total_seconds": 4.346609664
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265698,
+        "single_shot_microseconds": 1062.7920000000001,
+        "single_shot_seconds": 0.0010627920000000001,
+        "total_microseconds": 4353196.032000001,
+        "total_seconds": 4.3531960320000005
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 2493,
+        "single_shot_microseconds": 9.972,
+        "single_shot_seconds": 9.972e-06,
+        "total_microseconds": 40845.312,
+        "total_seconds": 0.040845312
+      }
+    ],
+    "total_sequence_weight": 0.9999999999999999
+  },
+  "timing": {
+    "timing_per_circuit": [
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.5639999999994,
+        "single_shot_seconds": 0.0021155639999999995,
+        "total_microseconds": 8665350.143999998,
+        "total_seconds": 8.665350143999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.564,
+        "single_shot_seconds": 0.002115564,
+        "total_microseconds": 8665350.144,
+        "total_seconds": 8.665350144
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265686,
+        "single_shot_microseconds": 1062.7439999999997,
+        "single_shot_seconds": 0.0010627439999999998,
+        "total_microseconds": 4352999.423999999,
+        "total_seconds": 4.352999423999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528903,
+        "single_shot_microseconds": 2115.6119999999996,
+        "single_shot_seconds": 0.002115612,
+        "total_microseconds": 8665546.751999998,
+        "total_seconds": 8.665546752
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265296,
+        "single_shot_microseconds": 1061.184,
+        "single_shot_seconds": 0.001061184,
+        "total_microseconds": 4346609.664,
+        "total_seconds": 4.346609664
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265698,
+        "single_shot_microseconds": 1062.7920000000001,
+        "single_shot_seconds": 0.0010627920000000001,
+        "total_microseconds": 4353196.032000001,
+        "total_seconds": 4.3531960320000005
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 2493,
+        "single_shot_microseconds": 9.972,
+        "single_shot_seconds": 9.972e-06,
+        "total_microseconds": 40845.312,
+        "total_seconds": 0.040845312
+      }
+    ]
+  }
+}

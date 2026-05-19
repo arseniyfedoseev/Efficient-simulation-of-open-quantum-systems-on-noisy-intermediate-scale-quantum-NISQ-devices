@@ -1,0 +1,11 @@
+# Direct dependency lock for the current TFG codebase.
+# This is not a full transitive lock file; regenerate a full lock later with
+# uv/pip-tools/poetry before release if exact dependency closure is required.
+
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.10.9
+cvxpy==1.8.2
+qiskit==2.4.1
+qiskit-aer==0.17.2
+qiskit-ibm-runtime==0.46.1
