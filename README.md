@@ -1,18 +1,24 @@
-Hello!
+# Efficient Simulation of Open Quantum Systems on NISQ Devices
 
-The entry point of this project is main.py - from there you can choose the following:
+Code used for the Bachelor Thesis project on single-qubit thermalization as an open quantum system.
 
+The entry point is `main.py`. The main switches are defined at the bottom of the file:
 
-    if __name__ == "__main__":
-        RUN_MODELS = False              #Runs mathematical models without any Quantum circuits.
-        RUN_SIMULATION = True           #Runs Quantum simulations. On FakeFez(), but one can change it.
-        PLOT_FROM_FILE = False          #Using the results obtained, plots: 1. Thermalization temperature; 2. Fidelity + Trace distance to the Thermal state
-        EXECUTION_TIME = True           #Types the time of execution for the Simulation part
-        
-        sim_config = SimulationConfig(  #Configuration; has all the necessary.
-            temperature=1,
-            time_step_exponent=1,
-            n_steps=15,
-            gamma=0.1,
-            omega=1.0,
-        )
+```python
+if __name__ == "__main__":
+    RUN_MODELS = False
+    RUN_SIMULATION = False
+    PLOT_FROM_FILE = True
+    EXECUTION_TIME = False
+    HARDWARE_SHOTS = 4096
+    TRANSITION_SHOTS = 1000
+    TOTAL_TIME = 100.0
+```
+
+Typical usage:
+
+```bash
+python main.py
+```
+
+By default, the script plots the saved results from `results/`. Set `RUN_MODELS` or `RUN_SIMULATION` to `True` to recompute the corresponding data.
