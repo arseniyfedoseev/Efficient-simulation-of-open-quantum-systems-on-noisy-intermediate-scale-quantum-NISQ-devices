@@ -1,4 +1,8 @@
+import math
+
 from matplotlib import pyplot as plt
+from qiskit_ibm_runtime import QiskitRuntimeService
+from qiskit_ibm_runtime.fake_provider import FakeFez
 
 from TFG.core.config import SimulationConfig
 from TFG.pipeline.model_runners import (
@@ -29,7 +33,6 @@ from TFG.visualization.results_plotting import (
     plot_all_saved_results,
 )
 
-
 TIMED_EXPERIMENTS = (
     STINESPRING_DISCRETE,
     STINESPRING_CONTINUOUS,
@@ -53,42 +56,42 @@ def print_latest_execution_times(experiment_names):
 
 if __name__ == "__main__":
     RUN_MODELS = False
-    RUN_SIMULATION = True
-    PLOT_FROM_FILE = False
-    EXECUTION_TIME = True
+    RUN_SIMULATION = False
+    PLOT_FROM_FILE = True
+    EXECUTION_TIME = False
+    HARDWARE_SHOTS = 4096
+    TRANSITION_SHOTS = 1000
+    TOTAL_TIME = 100.0
 
-    sim_config = SimulationConfig(
-        temperature=1,
-        time_step_exponent=1,
-        n_steps=15,
-        gamma=0.1,
-        omega=1.0,
-    )
+    for temp in [1.0]:
+        base_steps = 10
+        base_config = SimulationConfig(
+            temperature=temp,
+            time_step_exponent=math.log10(TOTAL_TIME / base_steps),
+            n_steps=base_steps,
+            gamma=0.1,
+            omega=1.0,
+        )
 
-    if RUN_MODELS:
-        run_theory_discrete(sim_config)
-        run_theory_continuous(sim_config)
+        if RUN_MODELS:
+            run_theory_discrete(base_config)
+            run_theory_continuous(base_config)
 
-        run_stinespring_discrete_exact(sim_config)
-        run_stinespring_continuous_exact(sim_config)
+            run_stinespring_discrete_exact(base_config)
+            run_stinespring_continuous_exact(base_config)
 
-    if RUN_SIMULATION:
-        from qiskit_ibm_runtime.fake_provider import FakeFez
+        if RUN_SIMULATION:
+            backend = FakeFez()
 
-        backend_real = FakeFez()
+            run_sk_transition_matrix(backend, base_config, shots=TRANSITION_SHOTS)
+            run_stinespring_discrete(backend, base_config, shots=HARDWARE_SHOTS)
+            run_stinespring_continuous(backend, base_config, shots=HARDWARE_SHOTS)
 
-        run_sk_transition_matrix(backend_real, sim_config)
-        run_sk_heating_cooling_stochastic(backend_real, sim_config)
-        run_sk_heating_cooling_ensemble(backend_real, sim_config)
-        run_sk_heating_delay_stochastic(backend_real, sim_config)
-        run_sk_heating_delay_ensemble(backend_real, sim_config)
 
-        run_stinespring_discrete(backend_real, sim_config)
-        run_stinespring_continuous(backend_real, sim_config)
 
-    if PLOT_FROM_FILE:
-        plot_all_saved_results()
-        plt.show()
+        if PLOT_FROM_FILE:
+            plot_all_saved_results()
+            plt.show()
 
-    if EXECUTION_TIME:
-        print_latest_execution_times(TIMED_EXPERIMENTS)
+        if EXECUTION_TIME:
+            print_latest_execution_times(TIMED_EXPERIMENTS)

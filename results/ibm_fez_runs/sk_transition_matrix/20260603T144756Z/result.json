@@ -1,0 +1,171 @@
+{
+  "config": {
+    "gamma": 0.1,
+    "h_bar": 1.0,
+    "k_b": 1.0,
+    "n_steps": 5,
+    "omega": 1.0,
+    "temperature": 1.0,
+    "time_step_exponent": -1
+  },
+  "metadata": {
+    "backend_name": "ibm_fez",
+    "created_at_utc": "20260603T144756Z",
+    "experiment_name": "sk_transition_matrix",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.13.3",
+    "shots": 1000
+  },
+  "result": {
+    "circuit_metrics": {
+      "cooling_input_0": {
+        "count_ops": {
+          "cz": 1,
+          "if_else": 1,
+          "measure": 2,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "size": 10,
+        "width": 158
+      },
+      "cooling_input_1": {
+        "count_ops": {
+          "cz": 1,
+          "if_else": 1,
+          "measure": 2,
+          "rz": 2,
+          "sx": 4,
+          "x": 1
+        },
+        "depth": 10,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "size": 11,
+        "width": 158
+      },
+      "heating_input_0": {
+        "count_ops": {
+          "cz": 1,
+          "if_else": 1,
+          "measure": 2,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "size": 10,
+        "width": 158
+      },
+      "heating_input_1": {
+        "count_ops": {
+          "cz": 1,
+          "if_else": 1,
+          "measure": 2,
+          "rz": 2,
+          "sx": 4,
+          "x": 1
+        },
+        "depth": 10,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "size": 11,
+        "width": 158
+      }
+    },
+    "shots": 1000,
+    "time_step": 0.1,
+    "timing": {
+      "cooling_input_0": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      },
+      "cooling_input_1": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      },
+      "heating_input_0": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      },
+      "heating_input_1": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      }
+    },
+    "transition_matrix": [
+      [
+        0.9603863514717801,
+        0.10708328872986012
+      ],
+      [
+        0.03961364852821997,
+        0.8929167112701399
+      ]
+    ]
+  },
+  "timing": {
+    "timing": {
+      "cooling_input_0": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      },
+      "cooling_input_1": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      },
+      "heating_input_0": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      },
+      "heating_input_1": {
+        "method": "manual longest path",
+        "shots": 1000,
+        "single_shot_dt": 827,
+        "single_shot_microseconds": 3.3080000000000003,
+        "single_shot_seconds": 3.3080000000000003e-06,
+        "total_microseconds": 3308.0,
+        "total_seconds": 0.003308
+      }
+    }
+  }
+}

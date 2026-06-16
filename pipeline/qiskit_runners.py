@@ -60,7 +60,7 @@ def run_sk_transition_matrix(backend, config, shots=1000):
     )
 
 
-def run_sk_heating_cooling_stochastic(backend, config, n_runs=10):
+def run_sk_heating_cooling_stochastic(backend, config, n_runs=100):
     from TFG.solovay_kitaev.heating_cooling_stochastic import solovay_kitaev_HC_trajectory
 
     result = solovay_kitaev_HC_trajectory(
@@ -100,7 +100,7 @@ def run_sk_heating_cooling_ensemble(backend, config, shots=4096, qasm_export=Fal
     )
 
 
-def run_sk_heating_delay_stochastic(backend, config, n_runs=10):
+def run_sk_heating_delay_stochastic(backend, config, n_runs=100):
     from TFG.solovay_kitaev.heating_delay_stochastic import solovay_kitaev_HD_trajectory
 
     result = solovay_kitaev_HD_trajectory(

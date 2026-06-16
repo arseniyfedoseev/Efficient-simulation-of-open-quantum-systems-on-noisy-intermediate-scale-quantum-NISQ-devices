@@ -5,7 +5,7 @@ Plotting helpers for exact heating/cooling and heating/delay sequence enumeratio
 import matplotlib.pyplot as plt
 
 from TFG.core.config import DEFAULT_CONFIG
-from TFG.visualization.plotting_theory import _set_temperature_ylim
+from TFG.visualization.plotting_theory import DOUBLE_FIGSIZE, _set_temperature_ylim
 
 
 def _format_weight(weight):
@@ -22,7 +22,7 @@ def plot_solovay_kitaev_HC_exact(backend, mixed_temperature, mixed_p_excited, se
     weights = [item["weight"] for item in sequence_data]
     positions = list(range(len(sequence_data)))
 
-    fig, (ax_temp, ax_p) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+    fig, (ax_temp, ax_p) = plt.subplots(2, 1, figsize=DOUBLE_FIGSIZE, sharex=True)
 
     ax_temp.bar(positions, temperatures, color="teal", alpha=0.85, label="Sequence final temperature")
     ax_temp.axhline(config.temperature, color="black", linestyle="--", label=f"Thermal state temperature $T = {config.temperature}$")
@@ -80,7 +80,7 @@ def plot_solovay_kitaev_HD_exact(backend, mixed_temperature, mixed_p_excited, se
     weights = [item["weight"] for item in sequence_data]
     positions = list(range(len(sequence_data)))
 
-    fig, (ax_temp, ax_p) = plt.subplots(2, 1, figsize=(10, 8), sharex=True)
+    fig, (ax_temp, ax_p) = plt.subplots(2, 1, figsize=DOUBLE_FIGSIZE, sharex=True)
 
     ax_temp.bar(positions, temperatures, color="crimson", alpha=0.85, label="Sequence final temperature")
     ax_temp.axhline(config.temperature, color="black", linestyle="--", label=f"Thermal state temperature $T = {config.temperature}$")

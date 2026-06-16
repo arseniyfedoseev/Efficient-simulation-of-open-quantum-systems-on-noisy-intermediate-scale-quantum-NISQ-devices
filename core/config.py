@@ -32,3 +32,7 @@ class SimulationConfig:
 
 
 DEFAULT_CONFIG = SimulationConfig()
+
+
+def temperature():
+    return None

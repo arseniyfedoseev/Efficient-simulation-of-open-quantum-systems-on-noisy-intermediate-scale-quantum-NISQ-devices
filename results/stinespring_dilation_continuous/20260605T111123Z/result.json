@@ -1,0 +1,437 @@
+{
+  "config": {
+    "gamma": 0.1,
+    "h_bar": 1.0,
+    "k_b": 1.0,
+    "n_steps": 10,
+    "omega": 1.0,
+    "temperature": 1.0,
+    "time_step_exponent": 1.0
+  },
+  "metadata": {
+    "backend_name": "fake_fez",
+    "created_at_utc": "20260605T111123Z",
+    "experiment_name": "stinespring_dilation_continuous",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.13.3",
+    "shots": 4096
+  },
+  "result": {
+    "backend": {
+      "__type__": "FakeFez",
+      "name": "fake_fez"
+    },
+    "circuit_metrics_per_point": [
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      },
+      {
+        "count_ops": {
+          "cz": 14,
+          "measure": 1,
+          "rz": 211,
+          "sx": 118
+        },
+        "depth": 182,
+        "is_executable": true,
+        "num_clbits": 1,
+        "num_qubits": 156,
+        "prep_method": "stinespring_aqc_transpile",
+        "size": 344,
+        "width": 157
+      }
+    ],
+    "shots": 4096,
+    "th_state_temperature": 1.0,
+    "timing_per_point": [
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      }
+    ],
+    "x": [
+      0.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0
+    ],
+    "y": [
+      0.0,
+      0.8595416888154223,
+      0.9821972389682824,
+      0.9979299679667564,
+      0.9997618798262342,
+      0.9999726426798433,
+      0.9999968574035704,
+      0.999999639008883,
+      0.9999999585329064,
+      0.9999999952366703,
+      0.9999999994528355
+    ],
+    "y_q": [
+      0.3456368408501363,
+      0.9931028015913634,
+      1.1097179305548037,
+      1.2069506647127102,
+      1.1473177549515843,
+      1.1854234865842093,
+      1.2086336463857732,
+      1.1396328428212723,
+      1.3213089988656588,
+      1.1411630603278806,
+      1.1473177549515843
+    ]
+  },
+  "timing": {
+    "timing_per_point": [
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 981,
+        "single_shot_microseconds": 3.923999999999999,
+        "single_shot_seconds": 3.923999999999999e-06,
+        "total_microseconds": 16072.703999999996,
+        "total_seconds": 0.016072703999999997
+      }
+    ]
+  }
+}

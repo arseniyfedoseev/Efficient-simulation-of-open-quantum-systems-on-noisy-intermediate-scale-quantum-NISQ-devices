@@ -5,7 +5,7 @@ Plotting helpers for the Solovay-Kitaev thermalization experiments.
 import matplotlib.pyplot as plt
 
 from TFG.core.config import DEFAULT_CONFIG
-from TFG.visualization.plotting_theory import _set_temperature_ylim
+from TFG.visualization.plotting_theory import SINGLE_FIGSIZE, _set_temperature_ylim
 
 
 def _final_temperature(series):
@@ -30,7 +30,7 @@ def plot_solovay_kitaev_transition_matrix(backend_name, shots, x, y, p_excited, 
     """
     Plot the sampled trajectory for the transition matrix SK approximation.
     """
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
     final_temperature = _final_temperature(y)
 
     ax.plot(
@@ -58,7 +58,7 @@ def plot_solovay_kitaev_HC(backend, x, y, p_excited, config=DEFAULT_CONFIG):
     """
     Plot the sampled trajectory for the heating/cooling sequence experiment.
     """
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
     final_temperature = _final_temperature(y)
 
     ax.plot(
@@ -86,7 +86,7 @@ def plot_solovay_kitaev_HD(backend, x, y, p_excited, config=DEFAULT_CONFIG):
     """
     Plot the sampled trajectory for the heating/delay sequence experiment.
     """
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
     final_temperature = _final_temperature(y)
 
     ax.plot(

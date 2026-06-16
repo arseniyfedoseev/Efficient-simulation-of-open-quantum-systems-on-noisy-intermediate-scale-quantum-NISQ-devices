@@ -1,0 +1,806 @@
+{
+  "config": {
+    "gamma": 0.1,
+    "h_bar": 1.0,
+    "k_b": 1.0,
+    "n_steps": 5,
+    "omega": 1.0,
+    "temperature": 1.0,
+    "time_step_exponent": 1.3010299956639813
+  },
+  "metadata": {
+    "backend_name": "ibm_fez",
+    "created_at_utc": "20260603T145432Z",
+    "experiment_name": "sk_heating_cooling_ensemble",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.13.3",
+    "qasm_export": false,
+    "shots": 4096
+  },
+  "result": {
+    "backend": {
+      "__type__": "IBMBackend",
+      "name": "ibm_fez"
+    },
+    "mixed_p_excited": 0.3013771529498794,
+    "mixed_temperature": 1.1894162568258706,
+    "qasm_output_path": null,
+    "sequence_data": [
+      {
+        "p_excited": 0.067626953125,
+        "sequence": "CCCCC",
+        "temperature": 0.38113730426581743,
+        "weight": 0.20881461345923252
+      },
+      {
+        "p_excited": 0.900390625,
+        "sequence": "CCCCH",
+        "temperature": -0.4542208084249681,
+        "weight": 0.07681860330781319
+      },
+      {
+        "p_excited": 0.119140625,
+        "sequence": "CCCHC",
+        "temperature": 0.49985167518121854,
+        "weight": 0.07681860330781319
+      },
+      {
+        "p_excited": 0.876220703125,
+        "sequence": "CCCHH",
+        "temperature": -0.5109554239722157,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.086669921875,
+        "sequence": "CCHCC",
+        "temperature": 0.42463017299165406,
+        "weight": 0.07681860330781319
+      },
+      {
+        "p_excited": 0.888916015625,
+        "sequence": "CCHCH",
+        "temperature": -0.4808348302272448,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.110107421875,
+        "sequence": "CCHHC",
+        "temperature": 0.47855034353737763,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.888916015625,
+        "sequence": "CCHHH",
+        "temperature": -0.4808348302272448,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.069091796875,
+        "sequence": "CHCCC",
+        "temperature": 0.3845082159326214,
+        "weight": 0.07681860330781319
+      },
+      {
+        "p_excited": 0.902099609375,
+        "sequence": "CHCCH",
+        "temperature": -0.45029337390783036,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.129150390625,
+        "sequence": "CHCHC",
+        "temperature": 0.5239739695839821,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.88720703125,
+        "sequence": "CHCHH",
+        "temperature": -0.48484275891441714,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.078125,
+        "sequence": "CHHCC",
+        "temperature": 0.4051700457168127,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.888671875,
+        "sequence": "CHHCH",
+        "temperature": -0.48140659664361757,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.103271484375,
+        "sequence": "CHHHC",
+        "temperature": 0.46266482972050754,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.895263671875,
+        "sequence": "CHHHH",
+        "temperature": -0.46605440341564963,
+        "weight": 0.0038245730548099135
+      },
+      {
+        "p_excited": 0.0615234375,
+        "sequence": "HCCCC",
+        "temperature": 0.3669940680890299,
+        "weight": 0.07681860330781319
+      },
+      {
+        "p_excited": 0.893798828125,
+        "sequence": "HCCCH",
+        "temperature": -0.46945148183077934,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.120849609375,
+        "sequence": "HCCHC",
+        "temperature": 0.5039283479679992,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.878662109375,
+        "sequence": "HCCHH",
+        "temperature": -0.5050960958449222,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.08056640625,
+        "sequence": "HCHCC",
+        "temperature": 0.41073226068261626,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.881591796875,
+        "sequence": "HCHCH",
+        "temperature": -0.4981093933358111,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.121337890625,
+        "sequence": "HCHHC",
+        "temperature": 0.5050960958449222,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.891357421875,
+        "sequence": "HCHHH",
+        "temperature": -0.4751311374970137,
+        "weight": 0.0038245730548099135
+      },
+      {
+        "p_excited": 0.065673828125,
+        "sequence": "HHCCC",
+        "temperature": 0.3766300871497761,
+        "weight": 0.02825998485644902
+      },
+      {
+        "p_excited": 0.897216796875,
+        "sequence": "HHCCH",
+        "temperature": -0.46153656328162984,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.121337890625,
+        "sequence": "HHCHC",
+        "temperature": 0.5050960958449222,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.88134765625,
+        "sequence": "HHCHH",
+        "temperature": -0.498689835226252,
+        "weight": 0.0038245730548099135
+      },
+      {
+        "p_excited": 0.0859375,
+        "sequence": "HHHCC",
+        "temperature": 0.4229619867035199,
+        "weight": 0.010396267436503888
+      },
+      {
+        "p_excited": 0.885986328125,
+        "sequence": "HHHCH",
+        "temperature": -0.4877137232728005,
+        "weight": 0.0038245730548099135
+      },
+      {
+        "p_excited": 0.10986328125,
+        "sequence": "HHHHC",
+        "temperature": 0.47797985695246425,
+        "weight": 0.0038245730548099135
+      },
+      {
+        "p_excited": 0.894775390625,
+        "sequence": "HHHHH",
+        "temperature": -0.4671859073771959,
+        "weight": 0.001406981798122827
+      }
+    ],
+    "timing_per_circuit": [
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      }
+    ],
+    "total_sequence_weight": 0.9999999999999998
+  },
+  "timing": {
+    "timing_per_circuit": [
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 4135,
+        "single_shot_microseconds": 16.540000000000003,
+        "single_shot_seconds": 1.6540000000000004e-05,
+        "total_microseconds": 67747.84000000001,
+        "total_seconds": 0.06774784000000002
+      }
+    ]
+  }
+}

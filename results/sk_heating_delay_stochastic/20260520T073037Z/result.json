@@ -1,0 +1,1920 @@
+{
+  "config": {
+    "gamma": 0.1,
+    "h_bar": 1.0,
+    "k_b": 1.0,
+    "n_steps": 5,
+    "omega": 1.0,
+    "temperature": 1,
+    "time_step_exponent": 2
+  },
+  "metadata": {
+    "backend_name": "fake_fez",
+    "created_at_utc": "20260520T073037Z",
+    "experiment_name": "sk_heating_delay_stochastic",
+    "n_runs": 10,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.13.3"
+  },
+  "result": {
+    "backend": {
+      "__type__": "FakeFez",
+      "name": "fake_fez"
+    },
+    "circuit_metrics_per_circuit": [
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 2,
+          "measure": 1
+        },
+        "depth": 3,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 3,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 3,
+          "measure": 1
+        },
+        "depth": 4,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 4,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 3,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 14,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 4,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 11,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 15,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 2,
+          "measure": 1
+        },
+        "depth": 3,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 3,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 3,
+          "measure": 1
+        },
+        "depth": 4,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 4,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 4,
+          "measure": 1
+        },
+        "depth": 5,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 5,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 5,
+          "measure": 1
+        },
+        "depth": 6,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 6,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 2,
+          "measure": 1
+        },
+        "depth": 3,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 3,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 3,
+          "measure": 1
+        },
+        "depth": 4,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 4,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 4,
+          "measure": 1
+        },
+        "depth": 5,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 5,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 5,
+          "measure": 1
+        },
+        "depth": 6,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 6,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 11,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 1,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 11,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 12,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 2,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 12,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 13,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 3,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 13,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 14,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 4,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 14,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 15,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 2,
+          "measure": 1
+        },
+        "depth": 3,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 3,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 2,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 13,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 3,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 11,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 14,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 4,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 12,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 15,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 2,
+          "measure": 1
+        },
+        "depth": 3,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 3,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 3,
+          "measure": 1
+        },
+        "depth": 4,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 4,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 4,
+          "measure": 1
+        },
+        "depth": 5,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 5,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 4,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 11,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 15,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 2,
+          "measure": 1
+        },
+        "depth": 3,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 3,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 2,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 13,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 3,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 11,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 14,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 2,
+          "delay": 3,
+          "if_else": 2,
+          "measure": 3,
+          "reset": 2,
+          "rz": 4,
+          "sx": 8
+        },
+        "depth": 19,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 24,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 2,
+          "measure": 1
+        },
+        "depth": 3,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 3,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 3,
+          "measure": 1
+        },
+        "depth": 4,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 4,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 3,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 14,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 4,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 11,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 15,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 11,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 2,
+          "if_else": 2,
+          "measure": 3,
+          "reset": 2,
+          "rz": 4,
+          "sx": 8
+        },
+        "depth": 19,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 21,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 2,
+          "delay": 1,
+          "if_else": 2,
+          "measure": 3,
+          "reset": 2,
+          "rz": 4,
+          "sx": 8
+        },
+        "depth": 20,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 22,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 2,
+          "delay": 2,
+          "if_else": 2,
+          "measure": 3,
+          "reset": 2,
+          "rz": 4,
+          "sx": 8
+        },
+        "depth": 21,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 23,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 3,
+          "delay": 2,
+          "if_else": 3,
+          "measure": 4,
+          "reset": 3,
+          "rz": 6,
+          "sx": 12
+        },
+        "depth": 28,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 33,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "delay": 1,
+          "measure": 1
+        },
+        "depth": 2,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 2,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 1,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 10,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 12,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 2,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 11,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 13,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 3,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 12,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 14,
+        "width": 158
+      },
+      {
+        "count_ops": {
+          "cz": 1,
+          "delay": 4,
+          "if_else": 1,
+          "measure": 2,
+          "reset": 1,
+          "rz": 2,
+          "sx": 4
+        },
+        "depth": 13,
+        "is_executable": true,
+        "num_clbits": 2,
+        "num_qubits": 156,
+        "prep_method": "preset_pass_manager",
+        "size": 15,
+        "width": 158
+      }
+    ],
+    "n_total": 10,
+    "p_excited": [
+      0.0,
+      0.19504394531250002,
+      0.1976806640625,
+      0.1955810546875,
+      0.1956787109375,
+      0.2913818359375
+    ],
+    "p_excited_error": [
+      0.0,
+      0.39922367316037016,
+      0.4045946688165722,
+      0.4008062166927393,
+      0.4020416088230058,
+      0.4586129816497101
+    ],
+    "p_excited_trajectories": [
+      [
+        0.0,
+        0.004150390625,
+        0.004150390625,
+        0.00537109375,
+        0.96044921875,
+        0.00830078125
+      ],
+      [
+        0.0,
+        0.005859375,
+        0.004638671875,
+        0.004638671875,
+        0.004150390625,
+        0.0078125
+      ],
+      [
+        0.0,
+        0.005859375,
+        0.005615234375,
+        0.006103515625,
+        0.006103515625,
+        0.004638671875
+      ],
+      [
+        0.0,
+        0.954345703125,
+        0.00537109375,
+        0.003662109375,
+        0.005126953125,
+        0.0068359375
+      ],
+      [
+        0.0,
+        0.00634765625,
+        0.00927734375,
+        0.95556640625,
+        0.004150390625,
+        0.006591796875
+      ],
+      [
+        0.0,
+        0.006591796875,
+        0.004638671875,
+        0.007568359375,
+        0.00537109375,
+        0.955078125
+      ],
+      [
+        0.0,
+        0.005615234375,
+        0.00537109375,
+        0.95654296875,
+        0.0048828125,
+        0.956298828125
+      ],
+      [
+        0.0,
+        0.0048828125,
+        0.007080078125,
+        0.004638671875,
+        0.95654296875,
+        0.006103515625
+      ],
+      [
+        0.0,
+        0.95068359375,
+        0.96923828125,
+        0.005859375,
+        0.00439453125,
+        0.95654296875
+      ],
+      [
+        0.0,
+        0.006103515625,
+        0.96142578125,
+        0.005859375,
+        0.005615234375,
+        0.005615234375
+      ]
+    ],
+    "timing_per_circuit": [
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852,
+        "single_shot_seconds": 0.004227852,
+        "total_microseconds": 17317281.792,
+        "total_seconds": 17.317281792
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1056534,
+        "single_shot_microseconds": 4226.136,
+        "single_shot_seconds": 0.004226136,
+        "total_microseconds": 17310253.056,
+        "total_seconds": 17.310253056
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1320570,
+        "single_shot_microseconds": 5282.280000000001,
+        "single_shot_seconds": 0.00528228,
+        "total_microseconds": 21636218.880000003,
+        "total_seconds": 21.63621888
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1056534,
+        "single_shot_microseconds": 4226.136,
+        "single_shot_seconds": 0.004226136,
+        "total_microseconds": 17310253.056,
+        "total_seconds": 17.310253056
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1320570,
+        "single_shot_microseconds": 5282.280000000001,
+        "single_shot_seconds": 0.00528228,
+        "total_microseconds": 21636218.880000003,
+        "total_seconds": 21.63621888
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 831,
+        "single_shot_microseconds": 3.324,
+        "single_shot_seconds": 3.324e-06,
+        "total_microseconds": 13615.104,
+        "total_seconds": 0.013615104
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 264867,
+        "single_shot_microseconds": 1059.468,
+        "single_shot_seconds": 0.001059468,
+        "total_microseconds": 4339580.928,
+        "total_seconds": 4.339580928
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528903,
+        "single_shot_microseconds": 2115.6119999999996,
+        "single_shot_seconds": 0.002115612,
+        "total_microseconds": 8665546.751999998,
+        "total_seconds": 8.665546752
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792939,
+        "single_shot_microseconds": 3171.756,
+        "single_shot_seconds": 0.003171756,
+        "total_microseconds": 12991512.576,
+        "total_seconds": 12.991512576
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056975,
+        "single_shot_microseconds": 4227.900000000001,
+        "single_shot_seconds": 0.004227900000000001,
+        "total_microseconds": 17317478.400000002,
+        "total_seconds": 17.317478400000002
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.5639999999994,
+        "single_shot_seconds": 0.0021155639999999995,
+        "total_microseconds": 8665350.143999998,
+        "total_seconds": 8.665350143999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852,
+        "single_shot_seconds": 0.004227852,
+        "total_microseconds": 17317281.792,
+        "total_seconds": 17.317281792
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1056534,
+        "single_shot_microseconds": 4226.136,
+        "single_shot_seconds": 0.004226136,
+        "total_microseconds": 17310253.056,
+        "total_seconds": 17.310253056
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852000000002,
+        "single_shot_seconds": 0.0042278520000000016,
+        "total_microseconds": 17317281.792000007,
+        "total_seconds": 17.317281792000006
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.5639999999994,
+        "single_shot_seconds": 0.0021155639999999995,
+        "total_microseconds": 8665350.143999998,
+        "total_seconds": 8.665350143999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 793356,
+        "single_shot_microseconds": 3173.423999999999,
+        "single_shot_seconds": 0.003173423999999999,
+        "total_microseconds": 12998344.703999996,
+        "total_seconds": 12.998344703999996
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852,
+        "single_shot_seconds": 0.004227852,
+        "total_microseconds": 17317281.792,
+        "total_seconds": 17.317281792
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 831,
+        "single_shot_microseconds": 3.324,
+        "single_shot_seconds": 3.324e-06,
+        "total_microseconds": 13615.104,
+        "total_seconds": 0.013615104
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1662,
+        "single_shot_microseconds": 6.648000000000001,
+        "single_shot_seconds": 6.6480000000000006e-06,
+        "total_microseconds": 27230.208000000002,
+        "total_seconds": 0.027230208000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265698,
+        "single_shot_microseconds": 1062.7920000000001,
+        "single_shot_seconds": 0.0010627920000000001,
+        "total_microseconds": 4353196.032000001,
+        "total_seconds": 4.3531960320000005
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 529734,
+        "single_shot_microseconds": 2118.9359999999997,
+        "single_shot_seconds": 0.0021189359999999996,
+        "total_microseconds": 8679161.855999999,
+        "total_seconds": 8.679161855999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 530163,
+        "single_shot_microseconds": 2120.651999999999,
+        "single_shot_seconds": 0.0021206519999999993,
+        "total_microseconds": 8686190.591999996,
+        "total_seconds": 8.686190591999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 264855,
+        "single_shot_microseconds": 1059.4199999999998,
+        "single_shot_seconds": 0.00105942,
+        "total_microseconds": 4339384.319999999,
+        "total_seconds": 4.33938432
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.564,
+        "single_shot_seconds": 0.002115564,
+        "total_microseconds": 8665350.144,
+        "total_seconds": 8.665350144
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.708,
+        "single_shot_seconds": 0.003171708,
+        "total_microseconds": 12991315.968,
+        "total_seconds": 12.991315968
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852000000001,
+        "single_shot_seconds": 0.004227852000000001,
+        "total_microseconds": 17317281.792000003,
+        "total_seconds": 17.317281792000003
+      }
+    ],
+    "timing_summary": {
+      "average_single_shot_microseconds": 2516.3848799999996,
+      "num_circuits": 50,
+      "total_seconds": 515.355623424
+    },
+    "x": [
+      0.0,
+      100.0,
+      200.0,
+      300.0,
+      400.0,
+      500.0
+    ],
+    "y": [
+      0.0,
+      0.7054361230668764,
+      0.713850376637769,
+      0.7071409068992888,
+      0.7074513710659752,
+      1.1252615656248777
+    ],
+    "y_error": [
+      0.0,
+      0.22219253388085863,
+      0.2084805239556371,
+      0.2178366780462581,
+      0.21383722867600718,
+      0.25304406292646847
+    ],
+    "y_trajectories": [
+      [
+        0.0,
+        0.18246863954642392,
+        0.18246863954642392,
+        0.19152178474757428,
+        -0.3134977395009867,
+        0.20907073375929316
+      ],
+      [
+        0.0,
+        0.19478613126806776,
+        0.18626560420907637,
+        0.18626560420907637,
+        0.18246863954642392,
+        0.2064329849677758
+      ],
+      [
+        0.0,
+        0.19478613126806776,
+        0.193175462798595,
+        0.19635686835203608,
+        0.19635686835203608,
+        0.18626560420907637
+      ],
+      [
+        0.0,
+        -0.3289551325263118,
+        0.19152178474757428,
+        0.17837880703516842,
+        0.18982162808777306,
+        0.20085555439751857
+      ],
+      [
+        0.0,
+        0.19789041924851375,
+        0.21409336543561275,
+        -0.325912473517558,
+        0.18246863954642392,
+        0.19938924355041748
+      ],
+      [
+        0.0,
+        0.19938924355041748,
+        0.18626560420907637,
+        0.20507848915965152,
+        0.19152178474757428,
+        -0.32713218579094355
+      ],
+      [
+        0.0,
+        0.193175462798595,
+        0.19152178474757428,
+        -0.323462021969256,
+        0.18807106176520025,
+        -0.3240760441147091
+      ],
+      [
+        0.0,
+        0.18807106176520025,
+        0.2022913510618554,
+        0.18626560420907637,
+        -0.323462021969256,
+        0.19635686835203608
+      ],
+      [
+        0.0,
+        -0.33796063531735626,
+        -0.28983495483223093,
+        0.19478613126806776,
+        0.18440011218291896,
+        -0.323462021969256
+      ],
+      [
+        0.0,
+        0.19635686835203608,
+        -0.31096139932303885,
+        0.19478613126806776,
+        0.193175462798595,
+        0.193175462798595
+      ]
+    ]
+  },
+  "timing": {
+    "timing_per_circuit": [
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852,
+        "single_shot_seconds": 0.004227852,
+        "total_microseconds": 17317281.792,
+        "total_seconds": 17.317281792
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1056534,
+        "single_shot_microseconds": 4226.136,
+        "single_shot_seconds": 0.004226136,
+        "total_microseconds": 17310253.056,
+        "total_seconds": 17.310253056
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1320570,
+        "single_shot_microseconds": 5282.280000000001,
+        "single_shot_seconds": 0.00528228,
+        "total_microseconds": 21636218.880000003,
+        "total_seconds": 21.63621888
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1056534,
+        "single_shot_microseconds": 4226.136,
+        "single_shot_seconds": 0.004226136,
+        "total_microseconds": 17310253.056,
+        "total_seconds": 17.310253056
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1320570,
+        "single_shot_microseconds": 5282.280000000001,
+        "single_shot_seconds": 0.00528228,
+        "total_microseconds": 21636218.880000003,
+        "total_seconds": 21.63621888
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 831,
+        "single_shot_microseconds": 3.324,
+        "single_shot_seconds": 3.324e-06,
+        "total_microseconds": 13615.104,
+        "total_seconds": 0.013615104
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 264867,
+        "single_shot_microseconds": 1059.468,
+        "single_shot_seconds": 0.001059468,
+        "total_microseconds": 4339580.928,
+        "total_seconds": 4.339580928
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528903,
+        "single_shot_microseconds": 2115.6119999999996,
+        "single_shot_seconds": 0.002115612,
+        "total_microseconds": 8665546.751999998,
+        "total_seconds": 8.665546752
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792939,
+        "single_shot_microseconds": 3171.756,
+        "single_shot_seconds": 0.003171756,
+        "total_microseconds": 12991512.576,
+        "total_seconds": 12.991512576
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056975,
+        "single_shot_microseconds": 4227.900000000001,
+        "single_shot_seconds": 0.004227900000000001,
+        "total_microseconds": 17317478.400000002,
+        "total_seconds": 17.317478400000002
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.5639999999994,
+        "single_shot_seconds": 0.0021155639999999995,
+        "total_microseconds": 8665350.143999998,
+        "total_seconds": 8.665350143999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852,
+        "single_shot_seconds": 0.004227852,
+        "total_microseconds": 17317281.792,
+        "total_seconds": 17.317281792
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 1056534,
+        "single_shot_microseconds": 4226.136,
+        "single_shot_seconds": 0.004226136,
+        "total_microseconds": 17310253.056,
+        "total_seconds": 17.310253056
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852000000002,
+        "single_shot_seconds": 0.0042278520000000016,
+        "total_microseconds": 17317281.792000007,
+        "total_seconds": 17.317281792000006
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.5639999999994,
+        "single_shot_seconds": 0.0021155639999999995,
+        "total_microseconds": 8665350.143999998,
+        "total_seconds": 8.665350143999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 793356,
+        "single_shot_microseconds": 3173.423999999999,
+        "single_shot_seconds": 0.003173423999999999,
+        "total_microseconds": 12998344.703999996,
+        "total_seconds": 12.998344703999996
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 528462,
+        "single_shot_microseconds": 2113.848,
+        "single_shot_seconds": 0.0021138479999999998,
+        "total_microseconds": 8658321.408,
+        "total_seconds": 8.658321407999999
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 792498,
+        "single_shot_microseconds": 3169.9919999999997,
+        "single_shot_seconds": 0.0031699919999999995,
+        "total_microseconds": 12984287.231999999,
+        "total_seconds": 12.984287231999998
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.707999999999,
+        "single_shot_seconds": 0.003171707999999999,
+        "total_microseconds": 12991315.967999997,
+        "total_seconds": 12.991315967999997
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852,
+        "single_shot_seconds": 0.004227852,
+        "total_microseconds": 17317281.792,
+        "total_seconds": 17.317281792
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 831,
+        "single_shot_microseconds": 3.324,
+        "single_shot_seconds": 3.324e-06,
+        "total_microseconds": 13615.104,
+        "total_seconds": 0.013615104
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1662,
+        "single_shot_microseconds": 6.648000000000001,
+        "single_shot_seconds": 6.6480000000000006e-06,
+        "total_microseconds": 27230.208000000002,
+        "total_seconds": 0.027230208000000002
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 265698,
+        "single_shot_microseconds": 1062.7920000000001,
+        "single_shot_seconds": 0.0010627920000000001,
+        "total_microseconds": 4353196.032000001,
+        "total_seconds": 4.3531960320000005
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 529734,
+        "single_shot_microseconds": 2118.9359999999997,
+        "single_shot_seconds": 0.0021189359999999996,
+        "total_microseconds": 8679161.855999999,
+        "total_seconds": 8.679161855999999
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 530163,
+        "single_shot_microseconds": 2120.651999999999,
+        "single_shot_seconds": 0.0021206519999999993,
+        "total_microseconds": 8686190.591999996,
+        "total_seconds": 8.686190591999997
+      },
+      {
+        "method": "qiskit estimate_duration",
+        "shots": 4096,
+        "single_shot_dt": 264426,
+        "single_shot_microseconds": 1057.704,
+        "single_shot_seconds": 0.001057704,
+        "total_microseconds": 4332355.584,
+        "total_seconds": 4.332355584
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 264855,
+        "single_shot_microseconds": 1059.4199999999998,
+        "single_shot_seconds": 0.00105942,
+        "total_microseconds": 4339384.319999999,
+        "total_seconds": 4.33938432
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 528891,
+        "single_shot_microseconds": 2115.564,
+        "single_shot_seconds": 0.002115564,
+        "total_microseconds": 8665350.144,
+        "total_seconds": 8.665350144
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 792927,
+        "single_shot_microseconds": 3171.708,
+        "single_shot_seconds": 0.003171708,
+        "total_microseconds": 12991315.968,
+        "total_seconds": 12.991315968
+      },
+      {
+        "method": "manual longest path",
+        "shots": 4096,
+        "single_shot_dt": 1056963,
+        "single_shot_microseconds": 4227.852000000001,
+        "single_shot_seconds": 0.004227852000000001,
+        "total_microseconds": 17317281.792000003,
+        "total_seconds": 17.317281792000003
+      }
+    ],
+    "timing_summary": {
+      "average_single_shot_microseconds": 2516.3848799999996,
+      "num_circuits": 50,
+      "total_seconds": 515.355623424
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environments and tool caches
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local secrets/configuration
+.env
+.env.*
+
+# Old or unused development files
+archive/
+
+# Accidental run outputs outside the results directory
+core/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]T*/
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

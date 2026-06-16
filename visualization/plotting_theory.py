@@ -7,6 +7,11 @@ import matplotlib.pyplot as plt
 from TFG.core.config import DEFAULT_CONFIG
 
 
+SINGLE_FIGSIZE = (6.4, 4.2)
+DOUBLE_FIGSIZE = (6.4, 5.2)
+COMBINED_FIGSIZE = (9.2, 4.8)
+
+
 def _final_temperature(series):
     return series[-1]
 
@@ -23,7 +28,7 @@ def plot_math_discrete(x, y, config=DEFAULT_CONFIG):
     """
     Plot the temperature trajectory for the discrete classical model.
     """
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
     final_temperature = _final_temperature(y)
 
     ax.plot(
@@ -50,7 +55,7 @@ def plot_math_continuous(x, y, config=DEFAULT_CONFIG):
     """
     Plot the temperature trajectory for the continuous classical model.
     """
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
     final_temperature = _final_temperature(y)
 
     ax.plot(
