@@ -1,11 +1,8 @@
-"""
-Thermal channel parameters and Kraus operators.
-"""
+"""Thermal channel parameters and Kraus operators."""
 
 import numpy as np
-
-from TFG.core.config import DEFAULT_CONFIG
-from TFG.core.thermal import n_distribution
+from core.config import DEFAULT_CONFIG
+from core.thermal import n_distribution
 
 
 def damping_parameters(time, config=DEFAULT_CONFIG, temperature=None):
@@ -24,7 +21,6 @@ def damping_parameters(time, config=DEFAULT_CONFIG, temperature=None):
     n_be = n_distribution(config=config, temperature=temperature)
     damp_probability = 1 - np.exp(-config.gamma * (2 * n_be + 1) * time)
     p_0 = (n_be + 1) / (2 * n_be + 1)
-
     return damp_probability, p_0
 
 
@@ -42,7 +38,6 @@ def thermal_kraus_operators(time, config=DEFAULT_CONFIG, temperature=None):
     """
     kraus_operators = np.zeros((4, 2, 2), dtype=complex)
     damp_probability, p_0 = damping_parameters(time, config=config, temperature=temperature)
-
     kraus_operators[0] = np.sqrt(p_0) * np.array(
         [[1, 0], [0, np.sqrt(1 - damp_probability)]], dtype=complex
     )
@@ -55,5 +50,4 @@ def thermal_kraus_operators(time, config=DEFAULT_CONFIG, temperature=None):
     kraus_operators[3] = np.sqrt(1 - p_0) * np.array(
         [[0, 0], [np.sqrt(damp_probability), 0]], dtype=complex
     )
-
     return kraus_operators

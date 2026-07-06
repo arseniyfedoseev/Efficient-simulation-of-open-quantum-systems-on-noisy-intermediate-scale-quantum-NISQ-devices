@@ -1,28 +1,26 @@
-"""
-Plot saved simulation results from TFG/results without rerunning simulations.
-"""
+"""Plot saved simulation results from results without rerunning simulations."""
 
 from pathlib import Path
-
 import matplotlib.pyplot as plt
 import numpy as np
+from core.config import DEFAULT_CONFIG, SimulationConfig
+from pipeline.results_io import DEFAULT_RESULTS_ROOT, load_simulation_result
 
-from TFG.core.config import DEFAULT_CONFIG, SimulationConfig
-from TFG.pipeline.results_io import DEFAULT_RESULTS_ROOT, load_simulation_result
-from TFG.visualization.plotting_theory import COMBINED_FIGSIZE, DOUBLE_FIGSIZE, SINGLE_FIGSIZE, _set_temperature_ylim
+SINGLE_FIGSIZE = (6.4, 4.2)
+DOUBLE_FIGSIZE = (6.4, 5.2)
+COMBINED_FIGSIZE = (9.2, 4.8)
 
-
-THEORY_CONTINUOUS = "theory_continuous_temperature"
-THEORY_DISCRETE = "theory_discrete_temperature"
-STINESPRING_EXACT_CONTINUOUS = "stinespring_exact_continuous"
-STINESPRING_EXACT_DISCRETE = "stinespring_exact_discrete"
-STINESPRING_CONTINUOUS = "stinespring_dilation_continuous"
-STINESPRING_DISCRETE = "stinespring_dilation_discrete"
-SK_TRANSITION_MATRIX = "sk_transition_matrix"
-SK_HC_TRAJECTORY = "sk_heating_cooling_stochastic"
-SK_HD_TRAJECTORY = "sk_heating_delay_stochastic"
-SK_HC_FINAL = "sk_heating_cooling_ensemble"
-SK_HD_FINAL = "sk_heating_delay_ensemble"
+THEORY_CONTINUOUS = "theory_continuous_classical"
+THEORY_DISCRETE = "theory_discrete_classical"
+STINESPRING_EXACT_CONTINUOUS = "dilation_continuous_classical"
+STINESPRING_EXACT_DISCRETE = "dilation_discrete_classical"
+STINESPRING_CONTINUOUS = "dilation_continuous_fakefez"
+STINESPRING_DISCRETE = "dilation_discrete_fakefez"
+CE_TRANSITION_MATRIX = "transition_matrix_fez"
+CE_GAIN_DAMP_FINAL = "gain_damp_fez"
+CE_GAIN_IDLE_FINAL = "gain_idle_fez"
+CE_GAIN_DAMP_FAKEFEZ_FINAL = "gain_damp_fakefez"
+CE_GAIN_IDLE_FAKEFEZ_FINAL = "gain_idle_fakefez"
 
 COLORS = {
     "theory_continuous": "rebeccapurple",
@@ -40,9 +38,7 @@ COLORS = {
 
 
 def latest_result_path(experiment_name, results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Return the newest saved result.json for one experiment.
-    """
+    """Return the newest saved result.json for one experiment."""
     results_root = Path(results_root)
     paths = list((results_root / experiment_name).glob("*/result.json"))
     paths.extend(results_root.glob(f"**/{experiment_name}/*/result.json"))
@@ -55,9 +51,8 @@ def latest_result_path(experiment_name, results_root=DEFAULT_RESULTS_ROOT):
 def named_result_path(experiment_name, run_name, results_root=DEFAULT_RESULTS_ROOT):
     """
     Return result.json for a selected run folder.
-
     The run can be stored either directly under results_root/experiment_name or
-    inside an archive folder such as results_root/ibm_fez_runs/experiment_name.
+    inside a grouped results folder such as results_root/ibm_fez_runs/experiment_name.
     """
     results_root = Path(results_root)
     run_path = Path(run_name)
@@ -67,11 +62,9 @@ def named_result_path(experiment_name, run_name, results_root=DEFAULT_RESULTS_RO
         result_path = run_path / "result.json"
         if result_path.exists():
             return result_path
-
     direct_path = results_root / experiment_name / run_name / "result.json"
     if direct_path.exists():
         return direct_path
-
     paths = list(results_root.glob(f"**/{experiment_name}/{run_name}/result.json"))
     if not paths:
         raise FileNotFoundError(
@@ -82,25 +75,19 @@ def named_result_path(experiment_name, run_name, results_root=DEFAULT_RESULTS_RO
 
 
 def load_latest_result(experiment_name, results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Load the newest saved result artifact for one experiment.
-    """
+    """Load the newest saved result artifact for one experiment."""
     return load_simulation_result(latest_result_path(experiment_name, results_root=results_root))
 
 
 def load_result(experiment_name, results_root=DEFAULT_RESULTS_ROOT, run_name=None):
-    """
-    Load a selected run artifact, or the newest one if run_name is not provided.
-    """
+    """Load a selected run artifact, or the newest one if run_name is not provided."""
     if run_name is None:
         return load_latest_result(experiment_name, results_root=results_root)
     return load_simulation_result(named_result_path(experiment_name, run_name, results_root=results_root))
 
 
 def plot_theory_summary(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot saved continuous and discrete analytical theory trajectories.
-    """
+    """Plot saved continuous and discrete analytical theory trajectories."""
     artifacts = {
         THEORY_CONTINUOUS: _try_load_latest(THEORY_CONTINUOUS, results_root),
         THEORY_DISCRETE: _try_load_latest(THEORY_DISCRETE, results_root),
@@ -108,10 +95,8 @@ def plot_theory_summary(results_root=DEFAULT_RESULTS_ROOT):
     artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
     if not artifacts:
         raise FileNotFoundError("No saved theory results were found.")
-
     config = _config_from_artifact(next(iter(artifacts.values())))
     fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
-
     _plot_result_series(
         ax,
         artifacts.get(THEORY_CONTINUOUS),
@@ -128,7 +113,6 @@ def plot_theory_summary(results_root=DEFAULT_RESULTS_ROOT):
         "y",
         linestyle="--",
     )
-
     ax.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
     ax.set_title("Classical simulation: analytical thermalization model")
     ax.set_xlabel("Time, t")
@@ -141,9 +125,7 @@ def plot_theory_summary(results_root=DEFAULT_RESULTS_ROOT):
 
 
 def plot_stinespring_summary(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot saved Qiskit-backed continuous and discrete Stinespring trajectories.
-    """
+    """Plot saved Qiskit-backed continuous and discrete Stinespring trajectories."""
     artifacts = {
         STINESPRING_CONTINUOUS: _try_load_latest(STINESPRING_CONTINUOUS, results_root),
         STINESPRING_DISCRETE: _try_load_latest(STINESPRING_DISCRETE, results_root),
@@ -151,15 +133,12 @@ def plot_stinespring_summary(results_root=DEFAULT_RESULTS_ROOT):
     artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
     if not artifacts:
         raise FileNotFoundError("No saved Stinespring results were found.")
-
     config = _config_from_artifact(next(iter(artifacts.values())))
     fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
-
     _plot_result_series(ax, artifacts.get(STINESPRING_CONTINUOUS), "Stinespring continuous exact", COLORS["stinespring_continuous"], "y", linewidth=4.0)
     _plot_result_series(ax, artifacts.get(STINESPRING_DISCRETE), "Stinespring discrete exact", COLORS["stinespring_discrete"], "y", "--",)
     _plot_result_series(ax, artifacts.get(STINESPRING_CONTINUOUS), "Stinespring continuous sampled on IBM Fez QPU", COLORS["sampled_continuous"], "y_q")
     _plot_result_series(ax, artifacts.get(STINESPRING_DISCRETE), "Stinespring discrete sampled on IBM Fez QPU", COLORS["sampled_discrete"], "y_q")
-
     ax.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
     ax.set_title("Stinespring thermalization trajectories")
     ax.set_xlabel("Time, t")
@@ -171,73 +150,8 @@ def plot_stinespring_summary(results_root=DEFAULT_RESULTS_ROOT):
     return fig, ax
 
 
-def plot_stinespring_models_summary(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot saved exact continuous and discrete Stinespring model trajectories.
-    """
-    artifacts = {
-        STINESPRING_EXACT_CONTINUOUS: _try_load_latest(STINESPRING_EXACT_CONTINUOUS, results_root),
-        STINESPRING_EXACT_DISCRETE: _try_load_latest(STINESPRING_EXACT_DISCRETE, results_root),
-    }
-    artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
-    if not artifacts:
-        raise FileNotFoundError("No saved exact Stinespring model results were found.")
-
-    config = _config_from_artifact(next(iter(artifacts.values())))
-    fig, (ax, ax_error) = plt.subplots(
-        2,
-        1,
-        figsize=DOUBLE_FIGSIZE,
-        sharex=True,
-        gridspec_kw={"height_ratios": [3, 1]},
-    )
-
-    _plot_result_series(
-        ax,
-        artifacts.get(STINESPRING_EXACT_CONTINUOUS),
-        "Stinespring exact continuous, T = "+str(1.0),
-        COLORS["stinespring_continuous"],
-        "y",
-        linewidth=4.0,
-    )
-    _plot_result_series(
-        ax,
-        artifacts.get(STINESPRING_EXACT_DISCRETE),
-        "Stinespring exact discrete, T = "+str(1.0),
-        COLORS["stinespring_discrete"],
-        "y",
-        linestyle="--",
-    )
-
-    ax.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
-    ax.set_title("Exact Stinespring model trajectories")
-    ax.set_ylabel("Temperature, T")
-    ax.grid(True)
-    ax.legend()
-    _autoscale_temperature_axis(ax, artifacts, config.temperature)
-
-    max_error = _plot_temperature_difference(
-        ax_error,
-        artifacts.get(STINESPRING_EXACT_CONTINUOUS),
-        artifacts.get(STINESPRING_EXACT_DISCRETE),
-        "y",
-    )
-    if max_error is not None:
-        ax_error.legend(title=f"max = {max_error:.2e}")
-    ax_error.set_xlabel("Time, t")
-    ax_error.set_ylabel(r"$|\Delta T|$")
-    ax_error.set_ylim(bottom=0.0)
-    ax_error.ticklabel_format(axis="y", style="sci", scilimits=(-2, 2))
-    ax_error.grid(True)
-
-    fig.tight_layout()
-    return fig, (ax, ax_error)
-
-
 def plot_theory_combined(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot theory temperature and distance metrics in a single thesis-ready figure.
-    """
+    """Plot theory temperature and distance metrics in a single thesis-ready figure."""
     artifacts = {
         THEORY_CONTINUOUS: _try_load_latest(THEORY_CONTINUOUS, results_root),
         THEORY_DISCRETE: _try_load_latest(THEORY_DISCRETE, results_root),
@@ -245,10 +159,8 @@ def plot_theory_combined(results_root=DEFAULT_RESULTS_ROOT):
     artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
     if not artifacts:
         raise FileNotFoundError("No saved theory results were found.")
-
     config = _config_from_artifact(next(iter(artifacts.values())))
     fig, ax_temp, axes_distance = _new_combined_figure("Classical simulation: analytical thermalization model")
-
     _plot_result_series(
         ax_temp,
         artifacts.get(THEORY_CONTINUOUS),
@@ -267,7 +179,6 @@ def plot_theory_combined(results_root=DEFAULT_RESULTS_ROOT):
     )
     ax_temp.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
     _finish_temperature_axis(ax_temp, "Temperature trajectory", artifacts, config.temperature)
-
     _plot_artifact_metric_series(
         axes_distance,
         artifacts.get(THEORY_CONTINUOUS),
@@ -289,9 +200,7 @@ def plot_theory_combined(results_root=DEFAULT_RESULTS_ROOT):
 
 
 def plot_stinespring_models_combined(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot exact Stinespring temperature and distance metrics in one figure.
-    """
+    """Plot exact Stinespring temperature and distance metrics in one figure."""
     artifacts = {
         STINESPRING_EXACT_CONTINUOUS: _try_load_latest(STINESPRING_EXACT_CONTINUOUS, results_root),
         STINESPRING_EXACT_DISCRETE: _try_load_latest(STINESPRING_EXACT_DISCRETE, results_root),
@@ -299,10 +208,8 @@ def plot_stinespring_models_combined(results_root=DEFAULT_RESULTS_ROOT):
     artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
     if not artifacts:
         raise FileNotFoundError("No saved exact Stinespring model results were found.")
-
     config = _config_from_artifact(next(iter(artifacts.values())))
     fig, ax_temp, axes_distance = _new_combined_figure("Classical simulation: Stinespring dilation model")
-
     _plot_result_series(
         ax_temp,
         artifacts.get(STINESPRING_EXACT_CONTINUOUS),
@@ -321,7 +228,6 @@ def plot_stinespring_models_combined(results_root=DEFAULT_RESULTS_ROOT):
     )
     ax_temp.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
     _finish_temperature_axis(ax_temp, "Temperature trajectory", artifacts, config.temperature)
-
     _plot_artifact_metric_series(
         axes_distance,
         artifacts.get(STINESPRING_EXACT_CONTINUOUS),
@@ -343,9 +249,7 @@ def plot_stinespring_models_combined(results_root=DEFAULT_RESULTS_ROOT):
 
 
 def plot_stinespring_combined(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot sampled Stinespring temperature and distance metrics in one figure.
-    """
+    """Plot sampled Stinespring temperature and distance metrics in one figure."""
     artifacts = {
         STINESPRING_CONTINUOUS: _try_load_latest(STINESPRING_CONTINUOUS, results_root),
         STINESPRING_DISCRETE: _try_load_latest(STINESPRING_DISCRETE, results_root),
@@ -353,17 +257,14 @@ def plot_stinespring_combined(results_root=DEFAULT_RESULTS_ROOT):
     artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
     if not artifacts:
         raise FileNotFoundError("No saved Qiskit-backed Stinespring results were found.")
-
     config = _config_from_artifact(next(iter(artifacts.values())))
     fig, ax_temp, axes_distance = _new_combined_figure("FakeFez vs classical simulation: Stinespring dilation model")
-
     _plot_result_series(ax_temp, artifacts.get(STINESPRING_CONTINUOUS), "Continuous classical", COLORS["stinespring_continuous"], "y", linewidth=3.2)
     _plot_result_series(ax_temp, artifacts.get(STINESPRING_DISCRETE), "Discrete classical", COLORS["stinespring_discrete"], "y", linestyle="--")
     _plot_result_series(ax_temp, artifacts.get(STINESPRING_CONTINUOUS), "Continuous FakeFez", COLORS["sampled_continuous"], "y_q")
     _plot_result_series(ax_temp, artifacts.get(STINESPRING_DISCRETE), "Discrete FakeFez", COLORS["sampled_discrete"], "y_q", linestyle="--",)
     ax_temp.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
     _finish_temperature_axis(ax_temp, "Temperature trajectory", artifacts, config.temperature)
-
     _plot_artifact_metric_series(axes_distance, artifacts.get(STINESPRING_CONTINUOUS), "Continuous exact", COLORS["stinespring_continuous"], "y", linewidth=3.2)
     _plot_artifact_metric_series(axes_distance, artifacts.get(STINESPRING_DISCRETE), "Discrete exact", COLORS["stinespring_discrete"], "y", linestyle="--")
     _plot_artifact_metric_series(axes_distance, artifacts.get(STINESPRING_CONTINUOUS), "Continuous sampled", COLORS["sampled_continuous"], "y_q")
@@ -372,83 +273,13 @@ def plot_stinespring_combined(results_root=DEFAULT_RESULTS_ROOT):
     return fig, (ax_temp, *axes_distance)
 
 
-def plot_sk_trajectory(experiment_name=SK_HC_TRAJECTORY, results_root=DEFAULT_RESULTS_ROOT, run_name=None):
-    """
-    Plot saved SK stochastic trajectory with optional individual trajectories and error bars.
-    """
-    artifact = load_result(experiment_name, results_root=results_root, run_name=run_name)
-    result = artifact["result"]
-    config = _config_from_artifact(artifact)
-    backend_name = _backend_name(artifact)
-
-    x = _array(result["x"])
-    y = _array(result["y"])
-    p_excited = _array(result["p_excited"])
-    y_error = _array(result.get("y_error")) if "y_error" in result else None
-    y_trajectories = _array(result.get("y_trajectories")) if "y_trajectories" in result else None
-    p_excited_error = _array(result.get("p_excited_error")) if "p_excited_error" in result else None
-
-    fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
-    if y_trajectories is not None:
-        for trajectory in np.atleast_2d(y_trajectories):
-            ax.plot(x, trajectory, color="0.72", linewidth=1.0, alpha=0.45)
-
-    label = f"{_pretty_experiment_name(experiment_name)} average on {backend_name}"
-    if y_error is not None:
-        ax.errorbar(
-            x,
-            y,
-            yerr=y_error,
-            color=COLORS["sequence_temperature"],
-            linewidth=2.2,
-            capsize=3,
-            marker="o",
-            markersize=4,
-            label=label,
-        )
-    else:
-        ax.plot(x, y, color=COLORS["sequence_temperature"], linewidth=2.5, label=label)
-
-    ax.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
-    ax.set_title(_pretty_experiment_name(experiment_name))
-    ax.set_xlabel("Time, t")
-    ax.set_ylabel("Temperature, T")
-    ax.grid(True)
-
-    ax_p = ax.twinx()
-    if p_excited_error is not None:
-        ax_p.errorbar(
-            x,
-            p_excited,
-            yerr=p_excited_error,
-            linestyle="--",
-            color=COLORS["population"],
-            linewidth=1.5,
-            capsize=3,
-            marker="s",
-            markersize=3,
-            label="Excited population",
-        )
-    else:
-        ax_p.plot(x, p_excited, "--", color=COLORS["population"], linewidth=1.5, label="Excited population")
-    ax_p.set_ylabel("Excited population")
-    ax_p.set_ylim(0.0, 1.0)
-    _combine_legends(ax, ax_p)
-    _set_temperature_ylim(ax, y, config.temperature)
-    fig.tight_layout()
-    return fig, (ax, ax_p)
-
-
-def plot_sk_final_temperatures(experiment_name=SK_HC_FINAL, results_root=DEFAULT_RESULTS_ROOT, run_name=None):
-    """
-    Plot per-sequence final temperatures with shot-noise error bars when possible.
-    """
+def plot_ce_final_temperatures(experiment_name=CE_GAIN_DAMP_FINAL, results_root=DEFAULT_RESULTS_ROOT, run_name=None):
+    """Plot per-sequence final temperatures with shot-noise error bars when possible."""
     artifact = load_result(experiment_name, results_root=results_root, run_name=run_name)
     result = artifact["result"]
     config = _config_from_artifact(artifact)
     backend_name = _backend_name(artifact)
     sequence_data = result["sequence_data"]
-
     labels = [item["sequence"] for item in sequence_data]
     temperatures = np.array([item["temperature"] for item in sequence_data], dtype=float)
     p_excited = np.array([item["p_excited"] for item in sequence_data], dtype=float)
@@ -456,7 +287,6 @@ def plot_sk_final_temperatures(experiment_name=SK_HC_FINAL, results_root=DEFAULT
     shots = _sequence_shots(result)
     temp_error = _temperature_error_from_population(p_excited, shots, config) if shots else None
     positions = np.arange(len(labels))
-
     fig, (ax_temp, ax_p) = plt.subplots(2, 1, figsize=DOUBLE_FIGSIZE, sharex=True)
     ax_temp.bar(positions, temperatures, color=COLORS["sequence_temperature"], alpha=0.85, label="Sequence final temperature")
     if temp_error is not None:
@@ -474,7 +304,6 @@ def plot_sk_final_temperatures(experiment_name=SK_HC_FINAL, results_root=DEFAULT
     ax_temp.grid(True, axis="y")
     ax_temp.legend()
     _set_temperature_ylim(ax_temp, temperatures, config.temperature, result["mixed_temperature"])
-
     p_error = np.sqrt(p_excited * (1.0 - p_excited) / shots) if shots else None
     ax_p.bar(positions, p_excited, color=COLORS["sequence_population"], alpha=0.8, label="Sequence final excited population")
     if p_error is not None:
@@ -487,29 +316,27 @@ def plot_sk_final_temperatures(experiment_name=SK_HC_FINAL, results_root=DEFAULT
     ax_p.legend()
     ax_p.set_xticks(positions)
     ax_p.set_xticklabels([f"{label}\n{weight:.2e}" for label, weight in zip(labels, weights)])
-
     fig.tight_layout()
     return fig, (ax_temp, ax_p)
 
 
-def plot_sk_ensemble_temperature_comparison(
+def plot_ce_ensemble_temperature_comparison(
     results_root=DEFAULT_RESULTS_ROOT,
     gain_damping_run=None,
     gain_idle_run=None,
+    gain_damping_experiment=CE_GAIN_DAMP_FINAL,
+    gain_idle_experiment=CE_GAIN_IDLE_FINAL,
+    title_prefix="IBM Fez QPU simulation",
 ):
-    """
-    Compare final weighted temperatures for the two quasi-extreme ensemble methods.
-    """
+    """Compare final weighted temperatures for the two quasi-extreme ensemble methods."""
     artifacts = {
-        "Gain-damping": _try_load_run(SK_HC_FINAL, results_root, gain_damping_run),
-        "Gain-idle": _try_load_run(SK_HD_FINAL, results_root, gain_idle_run),
+        "Gain-damping": _try_load_run(gain_damping_experiment, results_root, gain_damping_run),
+        "Gain-idle": _try_load_run(gain_idle_experiment, results_root, gain_idle_run),
     }
     artifacts = {label: artifact for label, artifact in artifacts.items() if artifact is not None}
     if not artifacts:
         raise FileNotFoundError("No saved quasi-extreme ensemble results were found.")
-
     config = _config_from_artifact(next(iter(artifacts.values())))
-    backend_name = _common_backend_name(artifacts.values())
     labels = list(artifacts.keys())
     temperatures = np.array(
         [artifact["result"]["mixed_temperature"] for artifact in artifacts.values()],
@@ -517,7 +344,6 @@ def plot_sk_ensemble_temperature_comparison(
     )
     deviations = temperatures - config.temperature
     positions = np.arange(len(labels))
-
     fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
     bars = ax.bar(
         positions,
@@ -531,72 +357,52 @@ def plot_sk_ensemble_temperature_comparison(
         linestyle="--",
         linewidth=1.5,
     )
-
     for bar, temperature, deviation in zip(bars, temperatures, deviations):
         ax.annotate(
             f"$\\Delta T={deviation:+.3f}$",
-            xy=(bar.get_x() + bar.get_width() / 2, bar.get_height()),
+            xy=(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.011),
             xytext=(0, 2),
             textcoords="offset points",
             ha="center",
             va="bottom",
             fontsize=9,
         )
-
-    ax.set_title(f"IBM Fez QPU simulation: quasi-extreme ensemble comparison", pad=14)
+    ax.set_title(f"{title_prefix}: quasi-extreme ensemble comparison", pad=14)
     ax.set_ylabel("Temperature, T")
     ax.set_xticks(positions)
     ax.set_xticklabels(labels)
     ax.grid(True, axis="y")
     _set_temperature_ylim(ax, temperatures, config.temperature)
     bottom, top = ax.get_ylim()
-    ax.set_ylim(bottom, top + 0.18 * (top - bottom))
+    ax.set_ylim(bottom, top + 0.25 * (top - bottom))
     fig.tight_layout()
     return fig, ax
 
 
-def plot_sk_transition_matrix_summary(results_root=DEFAULT_RESULTS_ROOT, run_name=None):
-    """
-    Plot the temperature trajectory reconstructed from the SK transition matrix.
-    """
-    artifact = load_result(SK_TRANSITION_MATRIX, results_root=results_root, run_name=run_name)
-    config = _config_from_artifact(artifact)
-    backend_name = _backend_name(artifact)
-    x, p_excited = _sk_transition_matrix_population_trajectory(artifact)
-    temperature = _temperature_from_population(p_excited, config)
-
-    fig, ax = plt.subplots(figsize=SINGLE_FIGSIZE)
-    ax.plot(
-        x,
-        temperature,
-        color=COLORS["transition_matrix"],
-        linewidth=2.5,
-        marker="o",
-        markersize=4,
-        label="Quasi-extreme transition matrix",
+def plot_ce_fakefez_ensemble_temperature_comparison(
+    results_root=DEFAULT_RESULTS_ROOT,
+    gain_damping_run=None,
+    gain_idle_run=None,
+):
+    """Compare final weighted temperatures for saved FakeFez ensemble results."""
+    return plot_ce_ensemble_temperature_comparison(
+        results_root=results_root,
+        gain_damping_run=gain_damping_run,
+        gain_idle_run=gain_idle_run,
+        gain_damping_experiment=CE_GAIN_DAMP_FAKEFEZ_FINAL,
+        gain_idle_experiment=CE_GAIN_IDLE_FAKEFEZ_FINAL,
+        title_prefix="FakeFez simulation",
     )
-    ax.axhline(config.temperature, linestyle="--", color=COLORS["target"], label=f"Thermal state T={config.temperature}")
-    ax.set_title(f"Quasi-extreme transition-matrix trajectory on {backend_name}")
-    ax.set_xlabel("Time, t")
-    ax.set_ylabel("Temperature, T")
-    ax.grid(True)
-    ax.legend()
-    _set_temperature_ylim(ax, temperature, config.temperature)
-    fig.tight_layout()
-    return fig, ax
 
 
-def plot_sk_transition_matrix_combined(results_root=DEFAULT_RESULTS_ROOT, run_name=None):
-    """
-    Plot the transition-matrix trajectory and distance metrics in one figure.
-    """
-    artifact = load_result(SK_TRANSITION_MATRIX, results_root=results_root, run_name=run_name)
+def plot_ce_transition_matrix_combined(results_root=DEFAULT_RESULTS_ROOT, run_name=None):
+    """Plot the transition-matrix trajectory and distance metrics in one figure."""
+    artifact = load_result(CE_TRANSITION_MATRIX, results_root=results_root, run_name=run_name)
     config = _config_from_artifact(artifact)
     backend_name = _backend_name(artifact)
     thermal_p = _thermal_excited_population(config)
-    x, p_excited = _sk_transition_matrix_population_trajectory(artifact)
+    x, p_excited = _ce_transition_matrix_population_trajectory(artifact)
     temperature = _temperature_from_population(p_excited, config)
-
     fig, ax_temp, axes_distance = _new_combined_figure(f"FakeFez simulation: quasi-extreme transition matrix model")
     ax_temp.plot(
         x,
@@ -614,7 +420,6 @@ def plot_sk_transition_matrix_combined(results_root=DEFAULT_RESULTS_ROOT, run_na
     ax_temp.grid(True)
     ax_temp.legend()
     _set_temperature_ylim(ax_temp, temperature, config.temperature)
-
     _plot_population_metric_series(
         axes_distance,
         x,
@@ -628,290 +433,49 @@ def plot_sk_transition_matrix_combined(results_root=DEFAULT_RESULTS_ROOT, run_na
     return fig, (ax_temp, *axes_distance)
 
 
-def plot_theory_fidelity_summary(results_root=DEFAULT_RESULTS_ROOT, config=DEFAULT_CONFIG):
-    """
-    Plot fidelity and trace distance to the target thermal state for theory results.
-    """
-    artifacts = {
-        THEORY_CONTINUOUS: _try_load_latest(THEORY_CONTINUOUS, results_root),
-        THEORY_DISCRETE: _try_load_latest(THEORY_DISCRETE, results_root),
-    }
-    artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
-    if not artifacts:
-        raise FileNotFoundError("No saved theory results were found.")
-
-    fig, axes = _new_distance_figure("Theory distance to thermal state")
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(THEORY_CONTINUOUS),
-        "Theory continuous, T = "+str(1.0),
-        COLORS["theory_continuous"], "y", linewidth=4.0
-    )
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(THEORY_DISCRETE),
-        "Theory discrete, T = "+str(config.temperature),
-        COLORS["theory_discrete"], "y", linestyle="--"
-    )
-    _finish_distance_figure(fig, axes)
-    return fig, axes
-
-
-def plot_stinespring_models_fidelity_summary(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot fidelity and trace distance for exact Stinespring model results.
-    """
-    artifacts = {
-        STINESPRING_EXACT_CONTINUOUS: _try_load_latest(STINESPRING_EXACT_CONTINUOUS, results_root),
-        STINESPRING_EXACT_DISCRETE: _try_load_latest(STINESPRING_EXACT_DISCRETE, results_root),
-    }
-    artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
-    if not artifacts:
-        raise FileNotFoundError("No saved exact Stinespring model results were found.")
-
-    fig, axes = _new_distance_figure("Exact Stinespring distance to thermal state")
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(STINESPRING_EXACT_CONTINUOUS),
-        "Stinespring exact continuous, T = "+str(1.0),
-        COLORS["stinespring_continuous"],
-        "y",
-        linewidth=4,
-    )
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(STINESPRING_EXACT_DISCRETE),
-        "Stinespring exact discrete, T = "+str(1.0),
-        COLORS["stinespring_discrete"],
-        "y",
-        linestyle="--",
-    )
-    _finish_distance_figure(fig, axes)
-    return fig, axes
-
-
-def plot_stinespring_fidelity_summary(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Plot fidelity and trace distance for Qiskit-backed Stinespring results.
-    """
-    artifacts = {
-        STINESPRING_CONTINUOUS: _try_load_latest(STINESPRING_CONTINUOUS, results_root),
-        STINESPRING_DISCRETE: _try_load_latest(STINESPRING_DISCRETE, results_root),
-    }
-    artifacts = {name: artifact for name, artifact in artifacts.items() if artifact is not None}
-    if not artifacts:
-        raise FileNotFoundError("No saved Qiskit-backed Stinespring results were found.")
-
-    fig, axes = _new_distance_figure("Qiskit Stinespring distance to thermal state")
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(STINESPRING_CONTINUOUS),
-        "Stinespring continuous exact",
-        COLORS["stinespring_continuous"],
-        "y",
-        linewidth=4,
-    )
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(STINESPRING_DISCRETE),
-        "Stinespring discrete exact",
-        COLORS["stinespring_discrete"],
-        "y",
-        linestyle="--",
-    )
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(STINESPRING_CONTINUOUS),
-        "Stinespring continuous sampled on FakeFez",
-        COLORS["sampled_continuous"],
-        "y_q",
-    )
-    _plot_artifact_metric_series(
-        axes,
-        artifacts.get(STINESPRING_DISCRETE),
-        "Stinespring discrete sampled on FakeFez",
-        COLORS["sampled_discrete"],
-        "y_q",
-    )
-    _finish_distance_figure(fig, axes)
-    return fig, axes
-
-
-def plot_sk_fidelity_trajectory(experiment_name=SK_HC_TRAJECTORY, results_root=DEFAULT_RESULTS_ROOT, run_name=None):
-    """
-    Plot fidelity and trace distance for an SK stochastic trajectory.
-    """
-    artifact = load_result(experiment_name, results_root=results_root, run_name=run_name)
-    result = artifact["result"]
-    config = _config_from_artifact(artifact)
-    thermal_p = _thermal_excited_population(config)
-
-    x = _array(result["x"])
-    p_excited = _array(result["p_excited"])
-    p_error = _array(result.get("p_excited_error")) if "p_excited_error" in result else None
-    p_trajectories = _array(result.get("p_excited_trajectories")) if "p_excited_trajectories" in result else None
-
-    fig, axes = _new_distance_figure(f"{_pretty_experiment_name(experiment_name)} distance to thermal state")
-    _plot_population_metric_series(
-        axes,
-        x,
-        p_excited,
-        thermal_p,
-        f"{_pretty_experiment_name(experiment_name)} average",
-        COLORS["sequence_temperature"],
-        p_error=p_error,
-        p_trajectories=p_trajectories,
-    )
-    _finish_distance_figure(fig, axes)
-    return fig, axes
-
-
-def plot_sk_transition_matrix_fidelity(results_root=DEFAULT_RESULTS_ROOT, run_name=None):
-    """
-    Plot fidelity and trace distance for the SK transition-matrix trajectory.
-    """
-    artifact = load_result(SK_TRANSITION_MATRIX, results_root=results_root, run_name=run_name)
-    config = _config_from_artifact(artifact)
-    backend_name = _backend_name(artifact)
-    thermal_p = _thermal_excited_population(config)
-    x, p_excited = _sk_transition_matrix_population_trajectory(artifact)
-
-    p_excited = _clip_population(p_excited)
-    fidelity = _diagonal_fidelity_to_thermal(p_excited, thermal_p)
-    trace_distance = _diagonal_trace_distance_to_thermal(p_excited, thermal_p)
-
-    fig, axes = plt.subplots(2, 1, figsize=DOUBLE_FIGSIZE, sharex=True)
-    axes[0].set_title(f"Quasi-extreme transition-matrix distance on {backend_name}")
-    axes[0].plot(
-        x,
-        fidelity,
-        color=COLORS["transition_matrix"],
-        linewidth=2.5,
-        marker="o",
-        markersize=4,
-        label="Quasi-extreme transition matrix",
-    )
-    axes[1].plot(
-        x,
-        trace_distance,
-        color=COLORS["transition_matrix"],
-        linewidth=2.5,
-        marker="o",
-        markersize=4,
-        label="Quasi-extreme transition matrix",
-    )
-
-    axes[0].set_ylabel("Fidelity")
-    axes[1].set_ylabel("Trace distance")
-    axes[1].set_xlabel("Time, t")
-    axes[1].set_ylim(bottom=0.0)
-    for ax in axes:
-        ax.grid(True)
-        ax.legend()
-        ax.ticklabel_format(axis="y", style="plain", useOffset=False)
-    _finish_distance_figure(fig, axes)
-    return fig, axes
-
-
-def plot_all_fidelity_results(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Build all available fidelity/trace-distance figures from saved JSON artifacts.
-    """
-    figures = {}
-    try:
-        figures["theory_fidelity"] = plot_theory_fidelity_summary(results_root=results_root)
-    except FileNotFoundError:
-        pass
-
-    try:
-        figures["stinespring_models_fidelity"] = plot_stinespring_models_fidelity_summary(results_root=results_root)
-    except FileNotFoundError:
-        pass
-
-    try:
-        figures["stinespring_fidelity"] = plot_stinespring_fidelity_summary(results_root=results_root)
-    except FileNotFoundError:
-        pass
-
-    if _try_load_latest(SK_TRANSITION_MATRIX, results_root) is not None:
-        figures["sk_transition_matrix_fidelity"] = plot_sk_transition_matrix_fidelity(results_root=results_root)
-
-    for experiment in (SK_HC_TRAJECTORY, SK_HD_TRAJECTORY):
-        if _try_load_latest(experiment, results_root) is not None:
-            figures[f"{experiment}_fidelity"] = plot_sk_fidelity_trajectory(experiment, results_root=results_root)
-
-    return figures
-
-
 def plot_all_saved_results(results_root=DEFAULT_RESULTS_ROOT):
-    """
-    Build all available high-level figures from saved JSON artifacts.
-    """
+    """Build all available high-level figures from saved JSON artifacts."""
     figures = {}
     # try:
     #     figures["theory"] = plot_theory_summary(results_root=results_root)
     # except FileNotFoundError:
     #     pass
-
     try:
         figures["theory_combined"] = plot_theory_combined(results_root=results_root)
     except FileNotFoundError:
         pass
-
     # try:
     #     figures["stinespring"] = plot_stinespring_summary(results_root=results_root)
     # except FileNotFoundError:
     #     pass
-
     try:
         figures["stinespring_combined"] = plot_stinespring_combined(results_root=results_root)
     except FileNotFoundError:
         pass
-
-    # try:
-    #     figures["stinespring_models"] = plot_stinespring_models_summary(results_root=results_root)
-    # except FileNotFoundError:
-    #     pass
-
     try:
         figures["stinespring_models_combined"] = plot_stinespring_models_combined(results_root=results_root)
     except FileNotFoundError:
         pass
-
-    # try:
-    #     figures["sk_transition_matrix"] = plot_sk_transition_matrix_summary(results_root=results_root)
-    # except FileNotFoundError:
-    #     pass
-
     try:
-        figures["sk_transition_matrix_combined"] = plot_sk_transition_matrix_combined(results_root=results_root)
+        figures["ce_transition_matrix_combined"] = plot_ce_transition_matrix_combined(results_root=results_root)
     except FileNotFoundError:
         pass
-
-    # for experiment in (SK_HC_FINAL, SK_HD_FINAL):
+    # for experiment in (CE_GAIN_DAMP_FINAL, CE_GAIN_IDLE_FINAL):
     #     if _try_load_latest(experiment, results_root) is not None:
-    #         figures[experiment] = plot_sk_final_temperatures(experiment, results_root=results_root)
-
+    #         figures[experiment] = plot_ce_final_temperatures(experiment, results_root=results_root)
     try:
-        figures["sk_ensemble_temperature_comparison"] = plot_sk_ensemble_temperature_comparison(
+        figures["ce_ensemble_temperature_comparison"] = plot_ce_ensemble_temperature_comparison(
             results_root=results_root
         )
     except FileNotFoundError:
         pass
-
-    # figures.update(plot_all_fidelity_results(results_root=results_root))
+    try:
+        figures["ce_fakefez_ensemble_temperature_comparison"] = plot_ce_fakefez_ensemble_temperature_comparison(
+            results_root=results_root
+        )
+    except FileNotFoundError:
+        pass
     return figures
-
-
-def _new_distance_figure(title):
-    fig, axes = plt.subplots(2, 1, figsize=DOUBLE_FIGSIZE, sharex=True)
-    axes[0].set_title(title)
-    axes[0].set_ylabel("Fidelity to thermal state")
-    axes[1].set_xlabel("Time, t")
-    axes[1].set_ylabel("Trace distance to thermal state")
-    for ax in axes:
-        ax.grid(True)
-    return fig, axes
 
 
 def _new_combined_figure(title):
@@ -920,7 +484,6 @@ def _new_combined_figure(title):
     ax_temp = fig.add_subplot(grid[:, 0])
     ax_fidelity = fig.add_subplot(grid[0, 1])
     ax_trace = fig.add_subplot(grid[1, 1], sharex=ax_fidelity)
-
     fig.suptitle(title)
     ax_fidelity.set_title("Distance to thermal state")
     ax_fidelity.set_ylabel("Fidelity")
@@ -980,19 +543,9 @@ def _add_combined_legend(fig, reference_ax):
     )
 
 
-def _finish_distance_figure(fig, axes):
-    axes[0].ticklabel_format(axis="y", style="plain", useOffset=False)
-    axes[1].ticklabel_format(axis="y", style="plain", useOffset=False)
-    axes[1].set_ylim(bottom=0.0)
-    axes[0].legend()
-    axes[1].legend()
-    fig.tight_layout()
-
-
 def _plot_artifact_metric_series(axes, artifact, label, color, y_key, linestyle='-', linewidth=2.0):
     if artifact is None or y_key not in artifact["result"]:
         return
-
     result = artifact["result"]
     config = _config_from_artifact(artifact)
     thermal_p = _thermal_excited_population(config)
@@ -1017,7 +570,6 @@ def _plot_population_metric_series(
     p_excited = _clip_population(p_excited)
     fidelity = _diagonal_fidelity_to_thermal(p_excited, thermal_p)
     trace_distance = _diagonal_trace_distance_to_thermal(p_excited, thermal_p)
-
     if p_trajectories is not None:
         for trajectory in np.atleast_2d(p_trajectories):
             trajectory = _clip_population(trajectory)
@@ -1039,7 +591,6 @@ def _plot_population_metric_series(
                 linewidth=2.5,
                 alpha=0.45,
             )
-
     if p_error is not None:
         lower = _clip_population(p_excited - p_error)
         upper = _clip_population(p_excited + p_error)
@@ -1069,7 +620,6 @@ def _plot_population_metric_series(
             color=color,
             alpha=0.18,
         )
-
     ax_fidelity.plot(x, fidelity, linestyle=linestyle, linewidth=linewidth, color=color, label=label)
     ax_trace.plot(x, trace_distance, linestyle=linestyle, linewidth=linewidth, color=color, label=label)
 
@@ -1095,36 +645,6 @@ def _plot_result_series(ax, artifact, label, color, y_key, linestyle="-", linewi
     ax.plot(_array(result["x"]), _array(result[y_key]), linestyle, linewidth=linewidth, color=color, label=label)
 
 
-def _plot_temperature_difference(ax, reference_artifact, comparison_artifact, y_key):
-    if (
-        reference_artifact is None
-        or comparison_artifact is None
-        or y_key not in reference_artifact["result"]
-        or y_key not in comparison_artifact["result"]
-    ):
-        return None
-
-    reference = reference_artifact["result"]
-    comparison = comparison_artifact["result"]
-    x_reference = _array(reference["x"])
-    y_reference = _array(reference[y_key])
-    x_comparison = _array(comparison["x"])
-    y_comparison = _array(comparison[y_key])
-
-    if x_reference.shape != x_comparison.shape or not np.allclose(x_reference, x_comparison):
-        y_comparison = np.interp(x_reference, x_comparison, y_comparison)
-
-    difference = np.abs(y_reference - y_comparison)
-    ax.plot(
-        x_reference,
-        difference,
-        color=COLORS["target"],
-        linewidth=1.8,
-        label=r"$|T_{\mathrm{continuous}} - T_{\mathrm{discrete}}|$",
-    )
-    return float(np.nanmax(difference))
-
-
 def _config_from_artifact(artifact):
     return SimulationConfig(**artifact["config"])
 
@@ -1144,10 +664,8 @@ def _population_from_temperature(temperature, config):
     finite = np.isfinite(temperature)
     infinite = np.isinf(temperature)
     nonzero = finite & (np.abs(temperature) > 0.0)
-
     p_excited[infinite] = 0.5
     p_excited[finite & ~nonzero] = 0.0
-
     energy_scale = config.h_bar * config.omega / config.k_b
     exponent = np.clip(energy_scale / temperature[nonzero], -700.0, 700.0)
     p_excited[nonzero] = 1.0 / (np.exp(exponent) + 1.0)
@@ -1164,24 +682,21 @@ def _temperature_from_population(p_excited, config):
     ground_state = p <= 0.0
     finite = (p > 0.0) & (p < 0.5)
     temperature[ground_state] = 0.0
-
     energy_scale = config.h_bar * config.omega / config.k_b
     temperature[finite] = energy_scale / np.log((1.0 - p[finite]) / p[finite])
     return temperature
 
 
-def _sk_transition_matrix_population_trajectory(artifact):
+def _ce_transition_matrix_population_trajectory(artifact):
     result = artifact["result"]
     config = _config_from_artifact(artifact)
     transition_matrix = _array(result["transition_matrix"])
     time_step = float(result.get("time_step", 10 ** config.time_step_exponent))
     populations = np.array([1.0, 0.0], dtype=float)
     p_excited = [populations[1]]
-
     for _ in range(config.n_steps):
         populations = transition_matrix @ populations
         p_excited.append(populations[1])
-
     x = np.linspace(0, config.n_steps * time_step, config.n_steps + 1)
     return x, np.array(p_excited, dtype=float)
 
@@ -1218,14 +733,6 @@ def _backend_name(artifact):
     return str(backend)
 
 
-def _common_backend_name(artifacts):
-    backend_names = [_backend_name(artifact) for artifact in artifacts]
-    unique_names = list(dict.fromkeys(backend_names))
-    if len(unique_names) == 1:
-        return unique_names[0]
-    return " / ".join(unique_names)
-
-
 def _pretty_experiment_name(experiment_name):
     return experiment_name.replace("_", " ").replace("sk", "SK").title().replace("Sk", "SK")
 
@@ -1240,10 +747,12 @@ def _autoscale_temperature_axis(ax, artifacts, thermal_temperature):
     _set_temperature_ylim(ax, series)
 
 
-def _combine_legends(ax, ax_p):
-    handles, labels = ax.get_legend_handles_labels()
-    handles_p, labels_p = ax_p.get_legend_handles_labels()
-    ax.legend(handles + handles_p, labels + labels_p)
+def _set_temperature_ylim(ax, *series):
+    values = [value for item in series for value in (item if hasattr(item, "__iter__") else [item])]
+    y_min = min(values)
+    y_max = max(values)
+    padding = (y_max - y_min) * 0.1 if y_max != y_min else max(abs(y_max) * 0.1, 0.1)
+    ax.set_ylim(min(0, y_min - padding), y_max + padding)
 
 
 def _sequence_shots(result):

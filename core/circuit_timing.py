@@ -1,6 +1,5 @@
 """
 Utilities for preparing Qiskit circuits and estimating their execution time.
-
 The timing estimate is based on Qiskit backend instruction durations. For
 circuits with classical control flow, Qiskit's built-in duration estimator may
 fail, so this module also implements a simple longest-path estimate over the
@@ -8,10 +7,16 @@ circuit resources.
 """
 
 from qiskit import generate_preset_pass_manager, transpile, QuantumCircuit
-from qiskit.circuit import Clbit, ClassicalRegister, ControlFlowOp, IfElseOp
+try:
+    from qiskit.circuit import Clbit
+except ImportError:
+    Clbit = None
+try:
+    from qiskit.circuit import ControlFlowOp, IfElseOp
+except ImportError:
+    from qiskit.circuit.controlflow import ControlFlowOp, IfElseOp
 from qiskit.exceptions import QiskitError
 import math
-
 
 UNIT_TO_SECONDS = {
     "s": 1.0,
@@ -47,7 +52,6 @@ def transpile_and_estimate_time(circuit, backend, shots=1, optimization_level=1,
         )
     except Exception as error:
         return circuit, unavailable_timing(shots, f"transpile failed: {type(error).__name__}")
-
     timing = estimate_circuit_time(transpiled_circuit, backend, shots=shots)
     return transpiled_circuit, timing
 
@@ -61,7 +65,7 @@ def prepare_circuit_for_execution(circuit, backend, optimization_level=1, allow_
         backend: target Qiskit backend
         optimization_level: preset pass manager optimization level
         allow_raw_fallback: if True, return the original circuit when
-            preparation fails
+        preparation fails
 
     Returns:
         tuple of (prepared circuit, circuit description dictionary)
@@ -94,12 +98,10 @@ def prepare_circuit_for_execution(circuit, backend, optimization_level=1, allow_
                 f"basis_fallback_failed: {type(fallback_error).__name__}"
             )
             is_executable = allow_raw_fallback
-
     circuit_to_describe = circuit if executable_circuit is None else executable_circuit
     description = describe_circuit(circuit_to_describe)
     description["prep_method"] = preparation_method
     description["is_executable"] = is_executable
-
     return executable_circuit, description
 
 
@@ -136,7 +138,6 @@ def estimate_circuit_time(circuit, backend, shots=1):
         timing dictionary with single-shot and total durations
     """
     target = backend.target
-
     try:
         single_shot_seconds = float(circuit.estimate_duration(target, unit="s"))
         method = "qiskit estimate_duration"
@@ -146,15 +147,12 @@ def estimate_circuit_time(circuit, backend, shots=1):
             method = "manual longest path"
         except Exception as error:
             return unavailable_timing(shots, f"estimate failed: {type(error).__name__}")
-
     backend_dt = getattr(backend, "dt", None)
     single_shot_dt = None
     if not math.isfinite(single_shot_seconds):
         return unavailable_timing(shots, f"non-finite duration from {method}")
-
     if backend_dt:
         single_shot_dt = int(round(single_shot_seconds / backend_dt))
-
     return {
         "method": method,
         "shots": int(shots),
@@ -180,12 +178,10 @@ def format_timing_summary(label, timing):
     if timing["method"] == "unavailable":
         reason = timing.get("reason", "unknown")
         return f"{label}: unavailable ({reason})"
-
     single_us = timing["single_shot_microseconds"]
     total_ms = timing["total_seconds"] * 1e3
     method = timing["method"]
     shots = timing["shots"]
-
     return (
         f"{label}: {single_us:.3f} us per shot, "
         f"{total_ms:.3f} ms for {shots} shots ({method})"
@@ -228,12 +224,10 @@ def estimate_duration_with_control_flow(circuit, target):
     """
     qubit_times = [0.0] * circuit.num_qubits
     clbit_times = [0.0] * circuit.num_clbits
-
     for instruction in circuit.data:
         operation = instruction.operation
         qubit_indices = [circuit.find_bit(qubit).index for qubit in instruction.qubits]
         clbit_indices = [circuit.find_bit(clbit).index for clbit in instruction.clbits]
-
         if isinstance(operation, IfElseOp):
             condition_indices = condition_clbit_indices(operation.condition, circuit)
             start_time = resource_time(
@@ -251,14 +245,11 @@ def estimate_duration_with_control_flow(circuit, target):
             update_resource_times(qubit_indices, qubit_times, finish_time)
             update_resource_times(set(clbit_indices + condition_indices), clbit_times, finish_time)
             continue
-
         start_time = resource_time(qubit_indices, clbit_indices, qubit_times, clbit_times)
         duration = instruction_duration_seconds(operation, qubit_indices, target)
         finish_time = start_time + duration
-
         update_resource_times(qubit_indices, qubit_times, finish_time)
         update_resource_times(clbit_indices, clbit_times, finish_time)
-
     return max([0.0, *qubit_times, *clbit_times])
 
 
@@ -276,34 +267,37 @@ def update_resource_times(indices, resource_times, finish_time):
 def condition_clbit_indices(condition, circuit):
     if condition is None:
         return []
-
     condition_resource = condition[0]
-    if isinstance(condition_resource, Clbit):
+    if is_clbit(condition_resource):
         return [circuit.find_bit(condition_resource).index]
-    if isinstance(condition_resource, ClassicalRegister):
+    if is_classical_register(condition_resource):
         return [circuit.find_bit(bit).index for bit in condition_resource]
-
     return []
+
+
+def is_clbit(value):
+    if Clbit is not None:
+        return isinstance(value, Clbit)
+    return value.__class__.__name__ == "Clbit"
+
+
+def is_classical_register(value):
+    return value.__class__.__name__ == "ClassicalRegister" and hasattr(value, "__iter__")
 
 
 def instruction_duration_seconds(operation, qubit_indices, target):
     if operation.name == "barrier":
         return 0.0
-
     if operation.name == "delay":
         return delay_to_seconds(operation.duration, operation.unit, target)
-
     properties_by_qubits = target[operation.name]
     properties = properties_by_qubits.get(tuple(qubit_indices))
     if properties is not None and properties.duration is not None:
         return float(properties.duration)
-
     if isinstance(operation, ControlFlowOp):
         raise QiskitError(f"Unsupported control-flow operation {operation.name!r}.")
-
     if operation.definition and operation.definition.data:
         return estimate_duration_with_control_flow(operation.definition, target)
-
     raise QiskitError(f"Duration not found for {operation.name} on qubits {qubit_indices}.")
 
 
@@ -311,31 +305,25 @@ def delay_to_seconds(duration, unit, target):
     duration = float(duration)
     if not math.isfinite(duration):
         raise QiskitError("Delay duration is not finite.")
-
     if unit == "dt":
         if target.dt is None:
             raise QiskitError("Target does not define dt, so delay duration cannot be converted.")
         return duration * float(target.dt)
-
     if unit not in UNIT_TO_SECONDS:
         raise QiskitError(f"Unsupported delay unit {unit!r}.")
-
     return duration * UNIT_TO_SECONDS[unit]
 
 
 def print_timing_block(title, timing_data):
     print(f"\n[{title}]")
-
     if isinstance(timing_data, dict) and "single_shot_seconds" in timing_data:
         print(format_timing_summary(title, timing_data))
         return
-
     if isinstance(timing_data, dict):
         for label, timing in timing_data.items():
             if isinstance(timing, dict) and "single_shot_seconds" in timing:
                 print(format_timing_summary(label, timing))
         return
-
     if isinstance(timing_data, list):
         for index, timing in enumerate(timing_data, start=1):
             if isinstance(timing, dict) and "single_shot_seconds" in timing:

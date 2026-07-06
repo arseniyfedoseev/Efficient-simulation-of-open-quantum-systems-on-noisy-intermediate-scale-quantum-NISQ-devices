@@ -1,4 +1,4 @@
-# Direct dependency lock for the current TFG codebase.
+# Direct dependency lock for the current quantum thermalization codebase.
 # This is not a full transitive lock file; regenerate a full lock later with
 # uv/pip-tools/poetry before release if exact dependency closure is required.
 

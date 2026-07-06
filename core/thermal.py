@@ -1,17 +1,14 @@
 import numpy as np
 from scipy.linalg import expm
-
-from TFG.core.config import DEFAULT_CONFIG
-from TFG.core.operators import sigma_basis
+from core.config import DEFAULT_CONFIG
+from core.operators import sigma_basis
 
 
 def hamiltonian(config=DEFAULT_CONFIG):
     """
     Calculate the Hamiltonian of a two-level system as H = - 1/2 h_bar * omega * sigma_z.
-
     Args:
         omega: Qubit transition frequency.
-
     Returns:
         Hamiltonian matrix.
     """
@@ -63,14 +60,10 @@ def estimate_temperature(density_matrix, eps=1e-10, config=DEFAULT_CONFIG):
     """
     p0 = float(np.real(density_matrix[0, 0]))
     p1 = float(np.real(density_matrix[1, 1]))
-
     if p1 <= eps and p0 >= 1 - eps:
         return 0.0
-
     if p0 <= eps and p1 >= 1 - eps:
         return 0.0
-
     if abs(p0 - p1) <= eps:
         return np.inf
-
     return config.h_bar * config.omega / (config.k_b * np.log(p0 / p1))
